@@ -85,4 +85,19 @@ public class CreateProjectCommandHandlerTests
     }
 
     
+    [Fact]
+    public async Task Handle_WithEmptyName_UsesFileNameWithoutExtension()
+    {
+        _userRepositoryMock.Setup(x => x.GetUserByIdAsync(It.IsAny<Guid>()))
+            .ReturnsAsync(_user);
+
+        _azureBlobServiceMock.Setup(x => x.GetUrlAsync(It.IsAny<string>()))
+            .ReturnsAsync("Url");
+
+        var command = new CreateProjectCommand(
+            _user.Id, "", null, new string('a', 64), Stream.Null, "application/octet-stream", 1024, "Midnight Drive.flp");
+        var result = await _handler.Handle(command, CancellationToken.None);
+
+        result.ProjectName.Should().Be("Midnight Drive");
+    }
 }

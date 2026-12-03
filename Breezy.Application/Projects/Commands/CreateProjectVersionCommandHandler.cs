@@ -28,6 +28,7 @@ public class CreateProjectVersionCommandHandler : IRequestHandler<CreateProjectV
         CancellationToken cancellationToken)
     {
         _logger.LogInformation("Creating new version for ProjectId: {ProjectId}", request.ProjectId);
+        
 
         var project = await _projectRepository.GetByIdAsync(request.ProjectId);
         if (project is null)

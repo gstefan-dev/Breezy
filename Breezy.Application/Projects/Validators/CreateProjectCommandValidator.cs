@@ -11,10 +11,11 @@ public class CreateProjectCommandValidator : AbstractValidator<CreateProjectComm
             .NotEmpty()
             .WithMessage("OwnerId cannot be empty");
         RuleFor(x => x.ProjectName)
-            .NotEmpty()
-            .WithMessage("ProjectName cannot be empty")
             .MaximumLength(100)
-            .WithMessage("ProjectName can have maximum 100 characters");
+            .When(x => !string.IsNullOrWhiteSpace(x.ProjectName));
+
+        RuleFor(x => x.FileName)
+            .NotEmpty();
         RuleFor(x => x.LocalPath)
             .NotEmpty()
             .WithMessage("LocalPath cannot be empty");

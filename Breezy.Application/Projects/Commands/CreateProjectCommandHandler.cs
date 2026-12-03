@@ -26,7 +26,14 @@ public class CreateProjectCommandHandler : IRequestHandler<CreateProjectCommand,
     public async Task<ProjectResponse> Handle(CreateProjectCommand request, CancellationToken cancellationToken)
     {
         _logger.LogInformation("Creating project {ProjectName} for OwnerId: {OwnerId}", request.ProjectName, request.OwnerId);
+        
+        var projectName = string.IsNullOrWhiteSpace(request.ProjectName)
+            ? Path.GetFileNameWithoutExtension(request.FileName).Trim()
+            : request.ProjectName.Trim();
 
+        if (string.IsNullOrEmpty(projectName))
+            projectName = "Untitled project";
+        
         var user = await _userRepository.GetUserByIdAsync(request.OwnerId);
         if (user == null)
         {
@@ -54,15 +61,15 @@ public class CreateProjectCommandHandler : IRequestHandler<CreateProjectCommand,
         
         var projectHash = new ProjectHash(request.Hash);
         
-        var project = DawProject.Create(request.OwnerId, request.ProjectName, request.LocalPath,
+        var project = DawProject.Create(request.OwnerId, projectName, request.LocalPath,
             projectHash, url, request.FileSize, DawTypes.FromFileName(request.FileName));
         await _projectRepository.AddAsync(project);
         
         user.UseStorage(request.FileSize);
         await _userRepository.UpdateAsync(user);
           
-        _logger.LogInformation("Project {ProjectName} created successfully for OwnerId: {OwnerId}", 
-            request.ProjectName, request.OwnerId);
+        _logger.LogInformation("Project {ProjectName} created successfully for OwnerId: {OwnerId}",
+            projectName, request.OwnerId);
         
         return new ProjectResponse(project.Id, project.OwnerUserId, project.ProjectName, project.CreatedAt);
     }

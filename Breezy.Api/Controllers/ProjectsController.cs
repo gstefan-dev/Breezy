@@ -31,8 +31,9 @@ public class ProjectsController : ApiControllerBase
 
     [HttpPost]
     [Consumes("multipart/form-data")]
-    public async Task<ActionResult> CreateProject(
-        [FromForm] string projectName,
+    [HttpPost]
+    public async Task<IActionResult> CreateProject(
+        [FromForm] string? projectName,
         [FromForm] string hash,
         IFormFile file)
     {
@@ -40,7 +41,7 @@ public class ProjectsController : ApiControllerBase
 
         var command = new CreateProjectCommand(
             CurrentUserId,
-            projectName,
+            projectName ?? "",
             null,
             hash,
             stream,
