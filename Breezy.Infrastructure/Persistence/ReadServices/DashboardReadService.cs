@@ -47,14 +47,7 @@ public class DashboardReadService : IDashboardReadService
             .Where(x => x.SubmittedByUserId == userId && x.CreatedAt >= weekStart)
             .Select(x => x.CreatedAt)
             .ToListAsync(ct);
-
-        var week = Enumerable.Range(0, 7)
-            .Select(i => weekStart.AddDays(i))
-            .Select(day => new WeekDayDto(
-                DateOnly.FromDateTime(day),
-                versionDates.Count(d => d.Date == day),
-                sampleDates.Count(d => d.Date == day)))
-            .ToList();
+        
 
         // --- Open sessions where the user is still an active member ---
         var openSessionsQuery = _db.Sessions.AsNoTracking()
@@ -101,7 +94,6 @@ public class DashboardReadService : IDashboardReadService
             new DashboardCountsDto(projectCount, versionDates.Count, openSessionCount),
             new StorageUsageDto(projectsBytes + packsBytes + sessionsBytes, StorageLimitBytes,
                 projectsBytes, packsBytes, sessionsBytes),
-            week,
             openSessions,
             recentPacks);
     }

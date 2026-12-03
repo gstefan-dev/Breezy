@@ -4,7 +4,6 @@ public record DashboardDto(
     ContinueProjectDto? ContinueProject,
     DashboardCountsDto Counts,
     StorageUsageDto Storage,
-    IReadOnlyList<WeekDayDto> Week,
     IReadOnlyList<OpenSessionDto> OpenSessions,
     IReadOnlyList<RecentPackDto> RecentPacks);
 
@@ -16,7 +15,6 @@ public record DashboardCountsDto(int Projects, int VersionsThisWeek, int OpenSes
 
 public record StorageUsageDto(long UsedBytes, long LimitBytes, long ProjectsBytes, long PacksBytes, long SessionsBytes);
 
-public record WeekDayDto(DateOnly Date, int Versions, int Samples);
 
 public record OpenSessionDto(string Code, string Name, bool IsOwner, int ProducerCount, int NewSamples);
 

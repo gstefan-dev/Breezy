@@ -2,7 +2,6 @@ export interface DashboardData {
     continueProject: ContinueProject | null; // null = no projects yet
     counts: DashboardCounts;
     storage: StorageUsage;
-    week: WeekDay[];                          // always 7 days, oldest first
     openSessions: OpenSession[];
     recentPacks: RecentPack[];
 }
@@ -32,11 +31,6 @@ export interface StorageUsage {
     sessionsBytes: number;
 }
 
-export interface WeekDay {
-    date: string;               // "2026-12-03"
-    versions: number;           // project versions saved that day
-    samples: number;            // samples sent to sessions that day
-}
 
 export interface OpenSession {
     code: string;
