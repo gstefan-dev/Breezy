@@ -6,6 +6,8 @@ import PageHeader from "../components/layout/PageHeader";
 import { computeHash } from "../utils/files";
 import { Plus } from "@phosphor-icons/react";
 import CoverArt from "../components/ui/CoverArt";
+import Button from "../components/ui/Button";
+import TextField from "../components/ui/TextField";
 
 interface Project {
     id: string;
@@ -88,9 +90,9 @@ function Projects() {
             <PageHeader
                 title="Projects"
                 actions={
-                    <button type="button" className="btn btn-primary" onClick={() => setShowForm(!showForm)}>
-                        <Plus size={16} weight="bold" /> New project
-                    </button>
+                    <Button variant="primary" icon={<Plus size={16} weight="bold" />} onClick={() => setShowForm(!showForm)}>
+                        New project
+                    </Button>
                 }
             />
 
@@ -98,15 +100,12 @@ function Projects() {
                 {showForm && (
                     <div className="card" style={{ maxWidth: 420, marginBottom: 16 }}>
                         <form onSubmit={handleCreate}>
-                            <div>
-                                <label htmlFor="projectName">Project Name</label>
-                                <input
-                                    id="projectName"
-                                    value={projectName}
-                                    onChange={(e) => setProjectName(e.target.value)}
-                                    required
-                                />
-                            </div>
+                            <TextField
+                                label="Project name"
+                                value={projectName}
+                                onChange={(e) => setProjectName(e.target.value)}
+                                required
+                            />
                             <div>
                                 <label htmlFor="file">Project File</label>
                                 <input
@@ -117,9 +116,9 @@ function Projects() {
                                 />
                             </div>
                             {createError && <p style={{ color: "var(--danger)", fontSize: 13 }}>{createError}</p>}
-                            <button type="submit" disabled={creating}>
-                                {creating ? "Creating..." : "Create project"}
-                            </button>
+                            <Button type="submit" variant="primary" loading={creating}>
+                                Create project
+                            </Button>
                         </form>
                     </div>
                 )}
