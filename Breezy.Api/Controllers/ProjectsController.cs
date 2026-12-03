@@ -1,4 +1,6 @@
+using Breezy.Application.Common;
 using Breezy.Application.Projects.Commands;
+using Breezy.Application.Projects.DTOs;
 using Breezy.Application.Projects.Queries;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
@@ -45,7 +47,9 @@ public class ProjectsController : ApiControllerBase
                 hash,
                 stream,
                 file.ContentType,
-                file.Length
+                file.Length,
+                file.FileName
+                
             );
         
             var result = await _mediator.Send(command);
@@ -55,6 +59,19 @@ public class ProjectsController : ApiControllerBase
         {
             return StatusCode(500, new { error = ex.Message, innerError = ex.InnerException?.Message });
         }
+    }
+    
+    [HttpGet]
+    public async Task<ActionResult<PagedResult<ProjectListItemDto>>> GetProjects(
+        [FromQuery] string? search,
+        [FromQuery] string? daw,
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 20,
+        CancellationToken cancellationToken = default)
+    {
+        var result = await _mediator.Send(
+            new GetProjectsQuery(CurrentUserId, search, daw, page, pageSize), cancellationToken);
+        return Ok(result);
     }
 
     [HttpPost("{id}/versions")]

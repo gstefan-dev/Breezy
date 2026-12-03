@@ -14,6 +14,8 @@ public class DawProject : Entity
     private readonly List<ProjectVersion> _versions = new();
     public IReadOnlyList<ProjectVersion> Versions => _versions;
     
+    public DawType Daw { get; private set; }
+    
     private DawProject() { }
 
     public DawProject(
@@ -23,7 +25,8 @@ public class DawProject : Entity
         ProjectHash initialHash,
         int currentVersionNumber,
         string blobUrl,
-        long fileSize) : base(Guid.NewGuid())
+        long fileSize,
+        DawType daw = DawType.Other) : base(Guid.NewGuid())
     {
         if (ownerUserId == Guid.Empty)
             throw new DomainException("OwnerUserId cannot be empty");
@@ -47,6 +50,7 @@ public class DawProject : Entity
         LocalPath = localPath;        
         CurrentHash = initialHash;    
         CurrentVersionNumber = 1;
+        Daw = daw;
 
     }
 
@@ -73,9 +77,10 @@ public class DawProject : Entity
         string? localPath,
         ProjectHash initialHash,
         string blobUrl,
-        long fileSize)
+        long fileSize,
+        DawType daw = DawType.Other)
     {
-        return new DawProject(ownerUserId, projectName, localPath, initialHash, 1, blobUrl, fileSize);
+        return new DawProject(ownerUserId, projectName, localPath, initialHash, 1, blobUrl, fileSize, daw);
     }
 
     public ProjectVersion GetVersion(int versionNumber)

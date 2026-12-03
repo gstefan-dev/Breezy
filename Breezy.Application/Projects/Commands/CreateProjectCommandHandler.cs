@@ -40,7 +40,8 @@ public class CreateProjectCommandHandler : IRequestHandler<CreateProjectCommand,
             throw new DomainException("User dont have storage");
         }
         
-        var blobName = $"{request.OwnerId}/{Guid.NewGuid()}_{request.ProjectName}";
+        var extension = Path.GetExtension(request.FileName);
+        var blobName = $"{request.OwnerId}/{Guid.NewGuid()}{extension}";
         await _azureBlobService.UploadAsync(blobName, request.FileContent, request.FileType);
 
         var url = await _azureBlobService.GetUrlAsync(blobName);
@@ -53,7 +54,8 @@ public class CreateProjectCommandHandler : IRequestHandler<CreateProjectCommand,
         
         var projectHash = new ProjectHash(request.Hash);
         
-        var project = DawProject.Create(request.OwnerId, request.ProjectName, request.LocalPath, projectHash, url, request.FileSize);
+        var project = DawProject.Create(request.OwnerId, request.ProjectName, request.LocalPath,
+            projectHash, url, request.FileSize, DawTypes.FromFileName(request.FileName));
         await _projectRepository.AddAsync(project);
         
         user.UseStorage(request.FileSize);

@@ -24,6 +24,11 @@ public class DawProjectConfiguration : IEntityTypeConfiguration<DawProject>
 
         builder.Property(x => x.LocalPath)
             .IsRequired(false);
+        
+        builder.Property(p => p.Daw)
+            .HasConversion<string>()
+            .HasMaxLength(20)
+            .IsRequired();
 
         builder.OwnsOne(x => x.CurrentHash, currentHash =>
             {

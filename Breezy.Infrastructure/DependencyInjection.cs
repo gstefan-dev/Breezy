@@ -26,6 +26,7 @@ public static class DependencyInjection
         services.AddScoped<IProjectRepository, ProjectRepository>();
         services.AddScoped<IDashboardReadService, DashboardReadService>();
         services.AddScoped<IActivityReadService, ActivityReadService>();
+        services.AddScoped<IProjectReadService, ProjectReadService>();
         
         services.AddSingleton(new BlobServiceClient(
             configuration["AzureBlobStorage:ConnectionString"]));

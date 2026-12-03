@@ -34,6 +34,11 @@ namespace Breezy.Infrastructure.Migrations
                     b.Property<int>("CurrentVersionNumber")
                         .HasColumnType("integer");
 
+                    b.Property<string>("Daw")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
                     b.Property<string>("LocalPath")
                         .HasColumnType("text");
 

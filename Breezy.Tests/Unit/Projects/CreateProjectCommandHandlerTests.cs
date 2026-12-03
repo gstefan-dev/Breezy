@@ -31,7 +31,7 @@ public class CreateProjectCommandHandlerTests
             Mock.Of<ILogger<CreateProjectCommandHandler>>());
         _user = User.Create(Email.From("test@gmail.com"), "passwordHash", "TestName" );
         _command = new CreateProjectCommand(_user.Id, "TestProjectName", "testLocalPath", "ABCDEF1234567890ABCDEF1234567890ABCDEF1234567890ABCDEF1234567890",
-            new MemoryStream(new byte[] { 1, 2, 3 }), "fileType", 2);
+            new MemoryStream(new byte[] { 1, 2, 3 }), "fileType", 2, "test.flp");
     }
 
     [Fact]
