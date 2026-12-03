@@ -5,7 +5,7 @@ import { API_BASE_URL } from "../config/api";
 import PageHeader from "../components/layout/PageHeader";
 import { Plus, UploadSimple, MusicNote, X, Trash } from "@phosphor-icons/react";
 import { getAudioDuration } from "../utils/files";
-
+import Waveform, { placeholderPeaks } from "../components/ui/Waveform.tsx";
 interface SoundPackFile {
     id: string;
     fileName: string;
@@ -270,6 +270,9 @@ function SoundPackDetail() {
                                     formatSize(f.fileSize),
                                 ].filter(Boolean).join(" · ")}
                             </div>
+                        </div>
+                        <div style={{ flex: 2, minWidth: 80 }}>
+                            <Waveform peaks={placeholderPeaks(f.fileName)} height={28}  />
                         </div>
                         <button
                             type="button"
