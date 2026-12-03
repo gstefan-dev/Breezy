@@ -11,6 +11,8 @@ import FileDrop from "../components/ui/FileDrop";
 import EmptyState from "../components/ui/EmptyState";
 import Panel from "../components/ui/Panel";
 import { Plus, MusicNotes } from "@phosphor-icons/react";
+import Tabs from "../components/ui/Tabs";
+import Pagination from "../components/ui/Pagination";
 
 interface Project {
     id: string;
@@ -29,6 +31,8 @@ function Projects() {
     const [file, setFile] = useState<File | null>(null);
     const [createError, setCreateError] = useState("");
     const [creating, setCreating] = useState(false);
+    const [testTab, setTestTab] = useState("a");
+    const [testPage, setTestPage] = useState(1);
 
     async function loadProjects() {
         try {
@@ -171,6 +175,12 @@ function Projects() {
                         </table>
                     </Panel>
                 )}
+                <Tabs
+                    tabs={[{ id: "a", label: "Samples", count: 24 }, { id: "b", label: "Producers", count: 8 }, { id: "c", label: "Activity" }]}
+                    active={testTab}
+                    onChange={setTestTab}
+                />
+                <Pagination page={testPage} pageCount={5} onChange={setTestPage} />
             </div>
         </>
     );

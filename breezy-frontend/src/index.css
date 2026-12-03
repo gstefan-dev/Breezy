@@ -304,3 +304,19 @@ input[aria-invalid="true"] { border-color: var(--danger); }
 .empty-state-title { font-size: 17px; margin-bottom: var(--space-1); }
 .empty-state-text { color: var(--muted); font-size: 13px; max-width: 360px; }
 .empty-state-action { margin-top: var(--space-4); }
+
+/* Tabs */
+.tabs { display: flex; gap: var(--space-1); border-bottom: 1px solid var(--line); margin-bottom: var(--space-4); }
+.tab {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px var(--space-3); margin-bottom: -1px;
+    border: none; border-bottom: 2px solid transparent; border-radius: 0;
+    background: none; color: var(--muted); font-size: 14px; font-weight: 500;
+}
+.tab:hover { background: none; color: var(--text); }
+.tab.active { color: var(--text); border-bottom-color: var(--accent); }
+.tab-count { font-size: 11px; padding: 1px 6px; border-radius: 999px; background: var(--panel-2); color: var(--text-2); }
+
+/* Pagination */
+.pagination { display: flex; align-items: center; justify-content: space-between; padding: var(--space-3) var(--space-4); border-top: 1px solid var(--line); }
+.pagination-info { font-size: 13px; color: var(--muted); }
