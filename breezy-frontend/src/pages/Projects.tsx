@@ -4,11 +4,14 @@ import { useAuth } from "../context/AuthContext";
 import { API_BASE_URL } from "../config/api";
 import PageHeader from "../components/layout/PageHeader";
 import { computeHash } from "../utils/files";
-import { Plus } from "@phosphor-icons/react";
 import CoverArt from "../components/ui/CoverArt";
 import Button from "../components/ui/Button";
 import TextField from "../components/ui/TextField";
 import FileDrop from "../components/ui/FileDrop";
+import EmptyState from "../components/ui/EmptyState";
+import Panel from "../components/ui/Panel";
+import { Plus, MusicNotes } from "@phosphor-icons/react";
+
 interface Project {
     id: string;
     projectName: string;
@@ -127,11 +130,22 @@ function Projects() {
                 {loading && <p style={{ color: "var(--muted)" }}>Loading...</p>}
                 {error && <p style={{ color: "var(--danger)" }}>{error}</p>}
                 {!loading && !error && projects.length === 0 && (
-                    <p style={{ color: "var(--muted)" }}>No projects yet. Create your first one.</p>
+                    <Panel>
+                        <EmptyState
+                            icon={<MusicNotes size={40} weight="duotone" />}
+                            title="No projects yet"
+                            description="Add a DAW project and Rhyon will keep every version of it."
+                            action={
+                                <Button variant="primary" icon={<Plus size={16} weight="bold" />} onClick={() => setShowForm(true)}>
+                                    New project
+                                </Button>
+                            }
+                        />
+                    </Panel>
                 )}
 
                 {projects.length > 0 && (
-                    <div className="table-wrap">
+                    <Panel flush>
                         <table className="table">
                             <thead>
                             <tr>
@@ -155,7 +169,7 @@ function Projects() {
                             ))}
                             </tbody>
                         </table>
-                    </div>
+                    </Panel>
                 )}
             </div>
         </>
