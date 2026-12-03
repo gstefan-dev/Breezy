@@ -1,0 +1,1132 @@
+2026-09-23 14:03:46.747 +03:00 [INF] User profile is available. Using 'C:\Users\Administrator\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-09-23 14:03:47.195 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-09-23 14:03:47.197 +03:00 [INF] Hosting environment: Development
+2026-09-23 14:03:47.199 +03:00 [INF] Content root path: C:\Users\Administrator\Documents\Practica\Backend\Breezy\Breezy.Api
+2026-09-23 14:03:47.260 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/swagger/v1/swagger.json - null null
+2026-09-23 14:03:48.265 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 1015.7758ms
+2026-09-23 14:04:36.477 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/users/login - null null
+2026-09-23 14:04:36.496 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:04:36.502 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/users/login - 204 null null 25.9334ms
+2026-09-23 14:04:36.508 +03:00 [INF] Request starting HTTP/2 POST https://localhost:44365/api/users/login - application/json 51
+2026-09-23 14:04:36.514 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:04:36.601 +03:00 [INF] Executing endpoint 'Breezy.Controllers.UsersController.Login (Breezy.Api)'
+2026-09-23 14:04:36.692 +03:00 [INF] Route matched with {action = "Login", controller = "Users"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] Login(Breezy.Application.Users.Commands.LoginCommand) on controller Breezy.Controllers.UsersController (Breezy.Api).
+2026-09-23 14:04:37.016 +03:00 [INF] Executing action method Breezy.Controllers.UsersController.Login (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:04:37.806 +03:00 [INF] Login attempt for stefan@gmail.com
+2026-09-23 14:04:42.618 +03:00 [INF] Executed DbCommand (250ms) [Parameters=[@__email_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."CreatedAt", u."Email", u."PasswordHash", u."Plan", u."Role", u."UpdatedAt", u."UsedStorageBytes", u."UserName", u."StorageQuotaBytes"
+FROM "Users" AS u
+WHERE u."Email" = @__email_0
+LIMIT 1
+2026-09-23 14:04:43.812 +03:00 [INF] User stefan@gmail.com logged in successfully
+2026-09-23 14:04:43.826 +03:00 [INF] Executed action method Breezy.Controllers.UsersController.Login (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 6797.2184ms.
+2026-09-23 14:04:43.854 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.String'.
+2026-09-23 14:04:43.870 +03:00 [INF] Executed action Breezy.Controllers.UsersController.Login (Breezy.Api) in 7166.5496ms
+2026-09-23 14:04:43.872 +03:00 [INF] Executed endpoint 'Breezy.Controllers.UsersController.Login (Breezy.Api)'
+2026-09-23 14:04:43.913 +03:00 [INF] Request finished HTTP/2 POST https://localhost:44365/api/users/login - 200 null text/plain; charset=utf-8 7405.1574ms
+2026-09-23 14:04:43.932 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/soundpacks/user - null null
+2026-09-23 14:04:43.932 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/soundpacks/user - null null
+2026-09-23 14:04:43.933 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:04:43.933 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:04:43.934 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/soundpacks/user - 204 null null 1.9874ms
+2026-09-23 14:04:43.934 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/soundpacks/user - 204 null null 2.1445ms
+2026-09-23 14:04:43.938 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/soundpacks/user - null null
+2026-09-23 14:04:43.940 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:04:44.061 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SoundPacksController.GetUserSoundPacks (Breezy.Api)'
+2026-09-23 14:04:44.071 +03:00 [INF] Route matched with {action = "GetUserSoundPacks", controller = "SoundPacks"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetUserSoundPacks() on controller Breezy.Controllers.SoundPacksController (Breezy.Api).
+2026-09-23 14:04:44.073 +03:00 [INF] Executing action method Breezy.Controllers.SoundPacksController.GetUserSoundPacks (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:04:44.092 +03:00 [INF] Getting SoundPacks for UserId: "319873e6-fda5-4641-9da4-2e6e8902e1a2"
+2026-09-23 14:04:44.192 +03:00 [INF] Executed DbCommand (17ms) [Parameters=[@__id_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT s."Id", s."CreatedAt", s."Description", s."Genre", s."Mood", s."OwnerName", s."OwnerUserId", s."PackCategory", s."PackName", s."UpdatedAt", s."LastExport_BlobUrl", s."LastExport_ExportedAt", s."LastExport_Format"
+FROM "SoundPacks" AS s
+WHERE s."OwnerUserId" = @__id_0
+2026-09-23 14:04:44.254 +03:00 [INF] Found 2 SoundPacks for UserId: "319873e6-fda5-4641-9da4-2e6e8902e1a2"
+2026-09-23 14:04:44.256 +03:00 [INF] Executed action method Breezy.Controllers.SoundPacksController.GetUserSoundPacks (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 182.0341ms.
+2026-09-23 14:04:44.257 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Linq.Enumerable+SelectListIterator`2[[Breezy.Domain.SoundPacks.Entities.SoundPack, Breezy.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[Breezy.Application.SoundPacks.DTOs.SoundPackResponse, Breezy.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-09-23 14:04:44.357 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/soundpacks/user - null null
+2026-09-23 14:04:44.358 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:04:44.358 +03:00 [INF] Executed action Breezy.Controllers.SoundPacksController.GetUserSoundPacks (Breezy.Api) in 286.5604ms
+2026-09-23 14:04:44.358 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SoundPacksController.GetUserSoundPacks (Breezy.Api)'
+2026-09-23 14:04:44.359 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/soundpacks/user - 200 null application/json; charset=utf-8 420.0991ms
+2026-09-23 14:04:44.366 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SoundPacksController.GetUserSoundPacks (Breezy.Api)'
+2026-09-23 14:04:44.366 +03:00 [INF] Route matched with {action = "GetUserSoundPacks", controller = "SoundPacks"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetUserSoundPacks() on controller Breezy.Controllers.SoundPacksController (Breezy.Api).
+2026-09-23 14:04:44.367 +03:00 [INF] Executing action method Breezy.Controllers.SoundPacksController.GetUserSoundPacks (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:04:44.369 +03:00 [INF] Getting SoundPacks for UserId: "319873e6-fda5-4641-9da4-2e6e8902e1a2"
+2026-09-23 14:04:44.568 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT s."Id", s."CreatedAt", s."Description", s."Genre", s."Mood", s."OwnerName", s."OwnerUserId", s."PackCategory", s."PackName", s."UpdatedAt", s."LastExport_BlobUrl", s."LastExport_ExportedAt", s."LastExport_Format"
+FROM "SoundPacks" AS s
+WHERE s."OwnerUserId" = @__id_0
+2026-09-23 14:04:44.570 +03:00 [INF] Found 2 SoundPacks for UserId: "319873e6-fda5-4641-9da4-2e6e8902e1a2"
+2026-09-23 14:04:44.570 +03:00 [INF] Executed action method Breezy.Controllers.SoundPacksController.GetUserSoundPacks (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 202.8738ms.
+2026-09-23 14:04:44.571 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Linq.Enumerable+SelectListIterator`2[[Breezy.Domain.SoundPacks.Entities.SoundPack, Breezy.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[Breezy.Application.SoundPacks.DTOs.SoundPackResponse, Breezy.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-09-23 14:04:44.572 +03:00 [INF] Executed action Breezy.Controllers.SoundPacksController.GetUserSoundPacks (Breezy.Api) in 206.1059ms
+2026-09-23 14:04:44.573 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SoundPacksController.GetUserSoundPacks (Breezy.Api)'
+2026-09-23 14:04:44.575 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/soundpacks/user - 200 null application/json; charset=utf-8 217.2018ms
+2026-09-23 14:04:47.059 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/soundpacks/b7d917c1-1faf-45b3-91c1-1007330dd2c2 - null null
+2026-09-23 14:04:47.060 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:04:47.059 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/soundpacks/b7d917c1-1faf-45b3-91c1-1007330dd2c2 - null null
+2026-09-23 14:04:47.060 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:04:47.060 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/soundpacks/b7d917c1-1faf-45b3-91c1-1007330dd2c2 - 204 null null 1.5586ms
+2026-09-23 14:04:47.061 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/soundpacks/b7d917c1-1faf-45b3-91c1-1007330dd2c2 - 204 null null 1.6563ms
+2026-09-23 14:04:47.084 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/soundpacks/b7d917c1-1faf-45b3-91c1-1007330dd2c2 - null null
+2026-09-23 14:04:47.085 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:04:47.089 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SoundPacksController.GetSoundPack (Breezy.Api)'
+2026-09-23 14:04:47.100 +03:00 [INF] Route matched with {action = "GetSoundPack", controller = "SoundPacks"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetSoundPack(System.Guid) on controller Breezy.Controllers.SoundPacksController (Breezy.Api).
+2026-09-23 14:04:47.103 +03:00 [INF] Executing action method Breezy.Controllers.SoundPacksController.GetSoundPack (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:04:47.110 +03:00 [INF] Getting SoundPack "b7d917c1-1faf-45b3-91c1-1007330dd2c2" for UserId: "319873e6-fda5-4641-9da4-2e6e8902e1a2"
+2026-09-23 14:04:47.406 +03:00 [INF] Executed DbCommand (32ms) [Parameters=[@__id_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."Description", t."Genre", t."Mood", t."OwnerName", t."OwnerUserId", t."PackCategory", t."PackName", t."UpdatedAt", t."LastExport_BlobUrl", t."LastExport_ExportedAt", t."LastExport_Format", s0."Id", s0."BlobUrl", s0."Bpm", s0."Category", s0."CreatedAt", s0."DurationInSeconds", s0."FileName", s0."FileSize", s0."Key", s0."SoundPackId", s0."UpdatedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."Description", s."Genre", s."Mood", s."OwnerName", s."OwnerUserId", s."PackCategory", s."PackName", s."UpdatedAt", s."LastExport_BlobUrl", s."LastExport_ExportedAt", s."LastExport_Format"
+    FROM "SoundPacks" AS s
+    WHERE s."Id" = @__id_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SoundPackFiles" AS s0 ON t."Id" = s0."SoundPackId"
+ORDER BY t."Id"
+2026-09-23 14:04:47.422 +03:00 [INF] SoundPack "b7d917c1-1faf-45b3-91c1-1007330dd2c2" retrieved successfully
+2026-09-23 14:04:47.422 +03:00 [INF] Executed action method Breezy.Controllers.SoundPacksController.GetSoundPack (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 319.1749ms.
+2026-09-23 14:04:47.422 +03:00 [INF] Executing OkObjectResult, writing value of type 'Breezy.Application.SoundPacks.DTOs.SoundPackResponse'.
+2026-09-23 14:04:47.423 +03:00 [INF] Executed action Breezy.Controllers.SoundPacksController.GetSoundPack (Breezy.Api) in 323.0713ms
+2026-09-23 14:04:47.423 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SoundPacksController.GetSoundPack (Breezy.Api)'
+2026-09-23 14:04:47.424 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/soundpacks/b7d917c1-1faf-45b3-91c1-1007330dd2c2 - 200 null application/json; charset=utf-8 339.4886ms
+2026-09-23 14:04:47.427 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/soundpacks/b7d917c1-1faf-45b3-91c1-1007330dd2c2 - null null
+2026-09-23 14:04:47.427 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:04:47.428 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SoundPacksController.GetSoundPack (Breezy.Api)'
+2026-09-23 14:04:47.429 +03:00 [INF] Route matched with {action = "GetSoundPack", controller = "SoundPacks"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetSoundPack(System.Guid) on controller Breezy.Controllers.SoundPacksController (Breezy.Api).
+2026-09-23 14:04:47.433 +03:00 [INF] Executing action method Breezy.Controllers.SoundPacksController.GetSoundPack (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:04:47.435 +03:00 [INF] Getting SoundPack "b7d917c1-1faf-45b3-91c1-1007330dd2c2" for UserId: "319873e6-fda5-4641-9da4-2e6e8902e1a2"
+2026-09-23 14:04:47.440 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."Description", t."Genre", t."Mood", t."OwnerName", t."OwnerUserId", t."PackCategory", t."PackName", t."UpdatedAt", t."LastExport_BlobUrl", t."LastExport_ExportedAt", t."LastExport_Format", s0."Id", s0."BlobUrl", s0."Bpm", s0."Category", s0."CreatedAt", s0."DurationInSeconds", s0."FileName", s0."FileSize", s0."Key", s0."SoundPackId", s0."UpdatedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."Description", s."Genre", s."Mood", s."OwnerName", s."OwnerUserId", s."PackCategory", s."PackName", s."UpdatedAt", s."LastExport_BlobUrl", s."LastExport_ExportedAt", s."LastExport_Format"
+    FROM "SoundPacks" AS s
+    WHERE s."Id" = @__id_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SoundPackFiles" AS s0 ON t."Id" = s0."SoundPackId"
+ORDER BY t."Id"
+2026-09-23 14:04:47.441 +03:00 [INF] SoundPack "b7d917c1-1faf-45b3-91c1-1007330dd2c2" retrieved successfully
+2026-09-23 14:04:47.441 +03:00 [INF] Executed action method Breezy.Controllers.SoundPacksController.GetSoundPack (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 8.0102ms.
+2026-09-23 14:04:47.441 +03:00 [INF] Executing OkObjectResult, writing value of type 'Breezy.Application.SoundPacks.DTOs.SoundPackResponse'.
+2026-09-23 14:04:47.442 +03:00 [INF] Executed action Breezy.Controllers.SoundPacksController.GetSoundPack (Breezy.Api) in 13.1412ms
+2026-09-23 14:04:47.442 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SoundPacksController.GetSoundPack (Breezy.Api)'
+2026-09-23 14:04:47.443 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/soundpacks/b7d917c1-1faf-45b3-91c1-1007330dd2c2 - 200 null application/json; charset=utf-8 16.0342ms
+2026-09-23 14:04:58.491 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/sessions - null null
+2026-09-23 14:04:58.492 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:04:58.493 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/sessions - 204 null null 2.6082ms
+2026-09-23 14:04:58.499 +03:00 [INF] Request starting HTTP/2 POST https://localhost:44365/api/sessions - application/json 42
+2026-09-23 14:04:58.500 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:04:58.501 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.CreateSession (Breezy.Api)'
+2026-09-23 14:04:58.534 +03:00 [INF] Route matched with {action = "CreateSession", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] CreateSession(Breezy.Application.Sessions.Commands.CreateSessionRequest) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:04:58.564 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.CreateSession (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:04:58.573 +03:00 [INF] Creating session for HostId: "319873e6-fda5-4641-9da4-2e6e8902e1a2"
+2026-09-23 14:04:58.610 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__get_Item_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."CreatedAt", u."Email", u."PasswordHash", u."Plan", u."Role", u."UpdatedAt", u."UsedStorageBytes", u."UserName", u."StorageQuotaBytes"
+FROM "Users" AS u
+WHERE u."Id" = @__get_Item_0
+LIMIT 1
+2026-09-23 14:04:59.291 +03:00 [INF] Executed DbCommand (61ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime), @p2='?' (DbType = DateTime), @p3='?' (DbType = Boolean), @p4='?' (DbType = Int32), @p5='?', @p6='?', @p7='?' (DbType = Guid), @p8='?' (DbType = DateTime), @p9='?', @p10='?' (DbType = Guid), @p11='?' (DbType = DateTime), @p12='?' (DbType = DateTime), @p13='?' (DbType = Guid), @p14='?' (DbType = DateTime), @p15='?' (DbType = Guid), @p16='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Sessions" ("Id", "CreatedAt", "ExpiresAt", "IsClosedByOwner", "MaxParticipants", "Name", "OwnerName", "OwnerUserId", "UpdatedAt", "Code")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9);
+INSERT INTO "SessionParticipants" ("Id", "CreatedAt", "JoinedAt", "SessionId", "UpdatedAt", "UserId", "UserName")
+VALUES (@p10, @p11, @p12, @p13, @p14, @p15, @p16);
+2026-09-23 14:04:59.353 +03:00 [INF] Session created successfully with Code: Z47CH4 for HostId: "319873e6-fda5-4641-9da4-2e6e8902e1a2"
+2026-09-23 14:04:59.356 +03:00 [INF] Executed action method Breezy.Controllers.SessionsController.CreateSession (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.CreatedAtActionResult in 791.8906ms.
+2026-09-23 14:04:59.357 +03:00 [INF] Executing CreatedAtActionResult, writing value of type 'Breezy.Application.Sessions.DTOs.SessionResponse'.
+2026-09-23 14:04:59.425 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.CreateSession (Breezy.Api) in 891.2451ms
+2026-09-23 14:04:59.425 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.CreateSession (Breezy.Api)'
+2026-09-23 14:04:59.426 +03:00 [INF] Request finished HTTP/2 POST https://localhost:44365/api/sessions - 201 null application/json; charset=utf-8 926.4169ms
+2026-09-23 14:04:59.435 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4 - null null
+2026-09-23 14:04:59.436 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:04:59.436 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4 - 204 null null 0.5546ms
+2026-09-23 14:04:59.437 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4 - null null
+2026-09-23 14:04:59.437 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/participants - null null
+2026-09-23 14:04:59.438 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:04:59.438 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:04:59.438 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/participants - null null
+2026-09-23 14:04:59.438 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:04:59.438 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/participants - 204 null null 0.7244ms
+2026-09-23 14:04:59.438 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4 - 204 null null 0.7373ms
+2026-09-23 14:04:59.439 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/participants - 204 null null 0.8492ms
+2026-09-23 14:04:59.443 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4 - null null
+2026-09-23 14:04:59.444 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/participants - null null
+2026-09-23 14:04:59.444 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:04:59.445 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.GetSession (Breezy.Api)'
+2026-09-23 14:04:59.448 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:04:59.450 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api)'
+2026-09-23 14:04:59.460 +03:00 [INF] Route matched with {action = "GetSession", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetSession(System.String) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:04:59.461 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.GetSession (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:04:59.462 +03:00 [INF] Route matched with {action = "GetParticipants", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetParticipants(System.String) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:04:59.463 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:04:59.472 +03:00 [INF] Getting session by code
+2026-09-23 14:04:59.528 +03:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-09-23 14:04:59.552 +03:00 [INF] Executed DbCommand (10ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:04:59.578 +03:00 [INF] Executed action method Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 114.7882ms.
+2026-09-23 14:04:59.579 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Linq.Enumerable+SelectIListIterator`2[[Breezy.Domain.Sessions.Entities.SessionParticipant, Breezy.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[Breezy.Application.Sessions.DTOs.ParticipantResponse, Breezy.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-09-23 14:04:59.590 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api) in 127.7059ms
+2026-09-23 14:04:59.591 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api)'
+2026-09-23 14:04:59.591 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/participants - 200 null application/json; charset=utf-8 146.8253ms
+2026-09-23 14:04:59.594 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/participants - null null
+2026-09-23 14:04:59.594 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:04:59.595 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api)'
+2026-09-23 14:04:59.595 +03:00 [INF] Route matched with {action = "GetParticipants", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetParticipants(System.String) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:04:59.595 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:04:59.602 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:04:59.604 +03:00 [INF] Executed action method Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 8.4569ms.
+2026-09-23 14:04:59.605 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Linq.Enumerable+SelectIListIterator`2[[Breezy.Domain.Sessions.Entities.SessionParticipant, Breezy.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[Breezy.Application.Sessions.DTOs.ParticipantResponse, Breezy.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-09-23 14:04:59.605 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api) in 10.4294ms
+2026-09-23 14:04:59.606 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api)'
+2026-09-23 14:04:59.606 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/participants - 200 null application/json; charset=utf-8 12.2992ms
+2026-09-23 14:04:59.637 +03:00 [INF] Executed DbCommand (14ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:04:59.639 +03:00 [INF] Executed action method Breezy.Controllers.SessionsController.GetSession (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 177.1569ms.
+2026-09-23 14:04:59.639 +03:00 [INF] Executing OkObjectResult, writing value of type 'Breezy.Application.Sessions.DTOs.SessionResponse'.
+2026-09-23 14:04:59.641 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.GetSession (Breezy.Api) in 180.2879ms
+2026-09-23 14:04:59.641 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.GetSession (Breezy.Api)'
+2026-09-23 14:04:59.641 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4 - 200 null application/json; charset=utf-8 197.9764ms
+2026-09-23 14:04:59.645 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4 - null null
+2026-09-23 14:04:59.645 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:04:59.647 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.GetSession (Breezy.Api)'
+2026-09-23 14:04:59.648 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/submissions - null null
+2026-09-23 14:04:59.648 +03:00 [INF] Route matched with {action = "GetSession", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetSession(System.String) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:04:59.648 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:04:59.649 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.GetSession (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:04:59.649 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/submissions - 204 null null 0.9312ms
+2026-09-23 14:04:59.651 +03:00 [INF] Getting session by code
+2026-09-23 14:04:59.653 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/submissions - null null
+2026-09-23 14:04:59.653 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:04:59.654 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api)'
+2026-09-23 14:04:59.656 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:04:59.657 +03:00 [INF] Executed action method Breezy.Controllers.SessionsController.GetSession (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 8.4221ms.
+2026-09-23 14:04:59.658 +03:00 [INF] Executing OkObjectResult, writing value of type 'Breezy.Application.Sessions.DTOs.SessionResponse'.
+2026-09-23 14:04:59.658 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.GetSession (Breezy.Api) in 10.3957ms
+2026-09-23 14:04:59.658 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.GetSession (Breezy.Api)'
+2026-09-23 14:04:59.659 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4 - 200 null application/json; charset=utf-8 14.1211ms
+2026-09-23 14:04:59.664 +03:00 [INF] Route matched with {action = "GetSubmissions", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetSubmissions(System.String) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:04:59.665 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:04:59.674 +03:00 [INF] Getting all submissions from Z47CH4 session
+2026-09-23 14:04:59.679 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:04:59.683 +03:00 [INF] Found 0 submissions for session Z47CH4
+2026-09-23 14:04:59.684 +03:00 [INF] Executed action method Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 18.8836ms.
+2026-09-23 14:04:59.685 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Linq.Enumerable+SelectIListIterator`2[[Breezy.Domain.Sessions.Entities.SessionSubmission, Breezy.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[Breezy.Application.Sessions.DTOs.SubmissionResponse, Breezy.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-09-23 14:04:59.688 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api) in 23.3086ms
+2026-09-23 14:04:59.688 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api)'
+2026-09-23 14:04:59.688 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/submissions - 200 null application/json; charset=utf-8 35.8485ms
+2026-09-23 14:04:59.691 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/submissions - null null
+2026-09-23 14:04:59.692 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:04:59.693 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api)'
+2026-09-23 14:04:59.693 +03:00 [INF] Route matched with {action = "GetSubmissions", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetSubmissions(System.String) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:04:59.695 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:04:59.696 +03:00 [INF] Getting all submissions from Z47CH4 session
+2026-09-23 14:04:59.699 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:04:59.701 +03:00 [INF] Found 0 submissions for session Z47CH4
+2026-09-23 14:04:59.701 +03:00 [INF] Executed action method Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 6.0906ms.
+2026-09-23 14:04:59.701 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Linq.Enumerable+SelectIListIterator`2[[Breezy.Domain.Sessions.Entities.SessionSubmission, Breezy.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[Breezy.Application.Sessions.DTOs.SubmissionResponse, Breezy.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-09-23 14:04:59.702 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api) in 8.3707ms
+2026-09-23 14:04:59.702 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api)'
+2026-09-23 14:04:59.703 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/submissions - 200 null application/json; charset=utf-8 11.2237ms
+2026-09-23 14:05:17.318 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/users/login - null null
+2026-09-23 14:05:17.319 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:05:17.320 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/users/login - 204 null null 1.1958ms
+2026-09-23 14:05:17.322 +03:00 [INF] Request starting HTTP/2 POST https://localhost:44365/api/users/login - application/json 49
+2026-09-23 14:05:17.323 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:05:17.323 +03:00 [INF] Executing endpoint 'Breezy.Controllers.UsersController.Login (Breezy.Api)'
+2026-09-23 14:05:17.323 +03:00 [INF] Route matched with {action = "Login", controller = "Users"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] Login(Breezy.Application.Users.Commands.LoginCommand) on controller Breezy.Controllers.UsersController (Breezy.Api).
+2026-09-23 14:05:17.327 +03:00 [INF] Executing action method Breezy.Controllers.UsersController.Login (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:05:17.329 +03:00 [INF] Login attempt for user@gmail.com
+2026-09-23 14:05:17.336 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[@__email_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."CreatedAt", u."Email", u."PasswordHash", u."Plan", u."Role", u."UpdatedAt", u."UsedStorageBytes", u."UserName", u."StorageQuotaBytes"
+FROM "Users" AS u
+WHERE u."Email" = @__email_0
+LIMIT 1
+2026-09-23 14:05:17.785 +03:00 [INF] User user@gmail.com logged in successfully
+2026-09-23 14:05:17.785 +03:00 [INF] Executed action method Breezy.Controllers.UsersController.Login (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 458.0464ms.
+2026-09-23 14:05:17.785 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.String'.
+2026-09-23 14:05:17.786 +03:00 [INF] Executed action Breezy.Controllers.UsersController.Login (Breezy.Api) in 462.949ms
+2026-09-23 14:05:17.786 +03:00 [INF] Executed endpoint 'Breezy.Controllers.UsersController.Login (Breezy.Api)'
+2026-09-23 14:05:17.787 +03:00 [INF] Request finished HTTP/2 POST https://localhost:44365/api/users/login - 200 null text/plain; charset=utf-8 464.4326ms
+2026-09-23 14:05:17.814 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/soundpacks/user - null null
+2026-09-23 14:05:17.814 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/soundpacks/user - null null
+2026-09-23 14:05:17.815 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:05:17.815 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:05:17.815 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/soundpacks/user - 204 null null 0.9796ms
+2026-09-23 14:05:17.815 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/soundpacks/user - 204 null null 0.6366ms
+2026-09-23 14:05:17.818 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/soundpacks/user - null null
+2026-09-23 14:05:17.819 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:05:17.820 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SoundPacksController.GetUserSoundPacks (Breezy.Api)'
+2026-09-23 14:05:17.820 +03:00 [INF] Route matched with {action = "GetUserSoundPacks", controller = "SoundPacks"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetUserSoundPacks() on controller Breezy.Controllers.SoundPacksController (Breezy.Api).
+2026-09-23 14:05:17.820 +03:00 [INF] Executing action method Breezy.Controllers.SoundPacksController.GetUserSoundPacks (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:05:17.827 +03:00 [INF] Getting SoundPacks for UserId: "3e67687d-4ce5-4c0d-af16-0fc0892be464"
+2026-09-23 14:05:17.831 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@__id_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT s."Id", s."CreatedAt", s."Description", s."Genre", s."Mood", s."OwnerName", s."OwnerUserId", s."PackCategory", s."PackName", s."UpdatedAt", s."LastExport_BlobUrl", s."LastExport_ExportedAt", s."LastExport_Format"
+FROM "SoundPacks" AS s
+WHERE s."OwnerUserId" = @__id_0
+2026-09-23 14:05:17.832 +03:00 [INF] Found 0 SoundPacks for UserId: "3e67687d-4ce5-4c0d-af16-0fc0892be464"
+2026-09-23 14:05:17.832 +03:00 [INF] Executed action method Breezy.Controllers.SoundPacksController.GetUserSoundPacks (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 11.9205ms.
+2026-09-23 14:05:17.833 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Linq.Enumerable+SelectListIterator`2[[Breezy.Domain.SoundPacks.Entities.SoundPack, Breezy.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[Breezy.Application.SoundPacks.DTOs.SoundPackResponse, Breezy.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-09-23 14:05:17.833 +03:00 [INF] Executed action Breezy.Controllers.SoundPacksController.GetUserSoundPacks (Breezy.Api) in 13.1836ms
+2026-09-23 14:05:17.833 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SoundPacksController.GetUserSoundPacks (Breezy.Api)'
+2026-09-23 14:05:17.834 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/soundpacks/user - 200 null application/json; charset=utf-8 15.3839ms
+2026-09-23 14:05:17.836 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/soundpacks/user - null null
+2026-09-23 14:05:17.837 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:05:17.837 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SoundPacksController.GetUserSoundPacks (Breezy.Api)'
+2026-09-23 14:05:17.838 +03:00 [INF] Route matched with {action = "GetUserSoundPacks", controller = "SoundPacks"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetUserSoundPacks() on controller Breezy.Controllers.SoundPacksController (Breezy.Api).
+2026-09-23 14:05:17.838 +03:00 [INF] Executing action method Breezy.Controllers.SoundPacksController.GetUserSoundPacks (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:05:17.838 +03:00 [INF] Getting SoundPacks for UserId: "3e67687d-4ce5-4c0d-af16-0fc0892be464"
+2026-09-23 14:05:17.845 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[@__id_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT s."Id", s."CreatedAt", s."Description", s."Genre", s."Mood", s."OwnerName", s."OwnerUserId", s."PackCategory", s."PackName", s."UpdatedAt", s."LastExport_BlobUrl", s."LastExport_ExportedAt", s."LastExport_Format"
+FROM "SoundPacks" AS s
+WHERE s."OwnerUserId" = @__id_0
+2026-09-23 14:05:17.846 +03:00 [INF] Found 0 SoundPacks for UserId: "3e67687d-4ce5-4c0d-af16-0fc0892be464"
+2026-09-23 14:05:17.846 +03:00 [INF] Executed action method Breezy.Controllers.SoundPacksController.GetUserSoundPacks (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 8.0155ms.
+2026-09-23 14:05:17.846 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Linq.Enumerable+SelectListIterator`2[[Breezy.Domain.SoundPacks.Entities.SoundPack, Breezy.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[Breezy.Application.SoundPacks.DTOs.SoundPackResponse, Breezy.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-09-23 14:05:17.848 +03:00 [INF] Executed action Breezy.Controllers.SoundPacksController.GetUserSoundPacks (Breezy.Api) in 10.1575ms
+2026-09-23 14:05:17.848 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SoundPacksController.GetUserSoundPacks (Breezy.Api)'
+2026-09-23 14:05:17.849 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/soundpacks/user - 200 null application/json; charset=utf-8 12.1084ms
+2026-09-23 14:05:22.943 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/participants - null null
+2026-09-23 14:05:22.943 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:05:22.944 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/participants - 204 null null 1.1563ms
+2026-09-23 14:05:22.949 +03:00 [INF] Request starting HTTP/2 POST https://localhost:44365/api/sessions/Z47CH4/participants - null 0
+2026-09-23 14:05:22.950 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:05:22.951 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.AddParticipant (Breezy.Api)'
+2026-09-23 14:05:22.960 +03:00 [INF] Route matched with {action = "AddParticipant", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] AddParticipant(System.String) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:05:22.961 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.AddParticipant (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:05:22.975 +03:00 [INF] Joining new participant at session: Z47CH4
+2026-09-23 14:05:22.979 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:05:22.986 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__get_Item_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."CreatedAt", u."Email", u."PasswordHash", u."Plan", u."Role", u."UpdatedAt", u."UsedStorageBytes", u."UserName", u."StorageQuotaBytes"
+FROM "Users" AS u
+WHERE u."Id" = @__get_Item_0
+LIMIT 1
+2026-09-23 14:05:23.038 +03:00 [INF] Executed DbCommand (9ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime), @p2='?' (DbType = DateTime), @p3='?' (DbType = Guid), @p4='?' (DbType = DateTime), @p5='?' (DbType = Guid), @p6='?', @p8='?' (DbType = Guid), @p7='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "SessionParticipants" ("Id", "CreatedAt", "JoinedAt", "SessionId", "UpdatedAt", "UserId", "UserName")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6);
+UPDATE "Sessions" SET "UpdatedAt" = @p7
+WHERE "Id" = @p8;
+2026-09-23 14:05:23.042 +03:00 [INF] Participant SecondUser was added succesfully to session Z47CH4
+2026-09-23 14:05:23.042 +03:00 [INF] Executed action method Breezy.Controllers.SessionsController.AddParticipant (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 80.9146ms.
+2026-09-23 14:05:23.042 +03:00 [INF] Executing OkObjectResult, writing value of type 'Breezy.Application.Sessions.DTOs.ParticipantResponse'.
+2026-09-23 14:05:23.043 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.AddParticipant (Breezy.Api) in 83.0147ms
+2026-09-23 14:05:23.043 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.AddParticipant (Breezy.Api)'
+2026-09-23 14:05:23.043 +03:00 [INF] Request finished HTTP/2 POST https://localhost:44365/api/sessions/Z47CH4/participants - 200 null application/json; charset=utf-8 94.1476ms
+2026-09-23 14:05:23.054 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4 - null null
+2026-09-23 14:05:23.054 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/participants - null null
+2026-09-23 14:05:23.055 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:05:23.055 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:05:23.055 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4 - 204 null null 0.6315ms
+2026-09-23 14:05:23.056 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4 - null null
+2026-09-23 14:05:23.056 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api)'
+2026-09-23 14:05:23.056 +03:00 [INF] Route matched with {action = "GetParticipants", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetParticipants(System.String) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:05:23.056 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:05:23.056 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:05:23.057 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4 - 204 null null 0.9075ms
+2026-09-23 14:05:23.059 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4 - null null
+2026-09-23 14:05:23.060 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:05:23.061 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.GetSession (Breezy.Api)'
+2026-09-23 14:05:23.062 +03:00 [INF] Route matched with {action = "GetSession", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetSession(System.String) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:05:23.064 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.GetSession (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:05:23.067 +03:00 [INF] Getting session by code
+2026-09-23 14:05:23.068 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:05:23.071 +03:00 [INF] Executed action method Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 13.9997ms.
+2026-09-23 14:05:23.071 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Linq.Enumerable+SelectIListIterator`2[[Breezy.Domain.Sessions.Entities.SessionParticipant, Breezy.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[Breezy.Application.Sessions.DTOs.ParticipantResponse, Breezy.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-09-23 14:05:23.072 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:05:23.072 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api) in 16.1288ms
+2026-09-23 14:05:23.072 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api)'
+2026-09-23 14:05:23.073 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/participants - 200 null application/json; charset=utf-8 18.1774ms
+2026-09-23 14:05:23.074 +03:00 [INF] Executed action method Breezy.Controllers.SessionsController.GetSession (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 9.7987ms.
+2026-09-23 14:05:23.075 +03:00 [INF] Executing OkObjectResult, writing value of type 'Breezy.Application.Sessions.DTOs.SessionResponse'.
+2026-09-23 14:05:23.075 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/participants - null null
+2026-09-23 14:05:23.076 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:05:23.076 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.GetSession (Breezy.Api) in 14.1486ms
+2026-09-23 14:05:23.076 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.GetSession (Breezy.Api)'
+2026-09-23 14:05:23.077 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api)'
+2026-09-23 14:05:23.077 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4 - 200 null application/json; charset=utf-8 17.6887ms
+2026-09-23 14:05:23.077 +03:00 [INF] Route matched with {action = "GetParticipants", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetParticipants(System.String) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:05:23.079 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:05:23.079 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4 - null null
+2026-09-23 14:05:23.080 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:05:23.081 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.GetSession (Breezy.Api)'
+2026-09-23 14:05:23.082 +03:00 [INF] Route matched with {action = "GetSession", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetSession(System.String) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:05:23.082 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/submissions - null null
+2026-09-23 14:05:23.083 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:05:23.083 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/submissions - 204 null null 1.0957ms
+2026-09-23 14:05:23.083 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.GetSession (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:05:23.084 +03:00 [INF] Getting session by code
+2026-09-23 14:05:23.085 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:05:23.087 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/submissions - null null
+2026-09-23 14:05:23.087 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:05:23.088 +03:00 [INF] Executed action method Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 9.5382ms.
+2026-09-23 14:05:23.088 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api)'
+2026-09-23 14:05:23.089 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Linq.Enumerable+SelectIListIterator`2[[Breezy.Domain.Sessions.Entities.SessionParticipant, Breezy.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[Breezy.Application.Sessions.DTOs.ParticipantResponse, Breezy.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-09-23 14:05:23.089 +03:00 [INF] Route matched with {action = "GetSubmissions", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetSubmissions(System.String) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:05:23.090 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:05:23.090 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:05:23.090 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api) in 12.698ms
+2026-09-23 14:05:23.091 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api)'
+2026-09-23 14:05:23.092 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/participants - 200 null application/json; charset=utf-8 16.3057ms
+2026-09-23 14:05:23.092 +03:00 [INF] Getting all submissions from Z47CH4 session
+2026-09-23 14:05:23.094 +03:00 [INF] Executed action method Breezy.Controllers.SessionsController.GetSession (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 10.5863ms.
+2026-09-23 14:05:23.095 +03:00 [INF] Executing OkObjectResult, writing value of type 'Breezy.Application.Sessions.DTOs.SessionResponse'.
+2026-09-23 14:05:23.096 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.GetSession (Breezy.Api) in 13.9438ms
+2026-09-23 14:05:23.097 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.GetSession (Breezy.Api)'
+2026-09-23 14:05:23.097 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4 - 200 null application/json; charset=utf-8 17.8658ms
+2026-09-23 14:05:23.098 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:05:23.105 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api) in 15.206ms
+2026-09-23 14:05:23.105 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api)'
+2026-09-23 14:05:23.132 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/submissions - 400 null application/json; charset=utf-8 45.4603ms
+2026-09-23 14:05:23.134 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/submissions - null null
+2026-09-23 14:05:23.134 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:05:23.135 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api)'
+2026-09-23 14:05:23.135 +03:00 [INF] Route matched with {action = "GetSubmissions", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetSubmissions(System.String) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:05:23.136 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:05:23.136 +03:00 [INF] Getting all submissions from Z47CH4 session
+2026-09-23 14:05:23.140 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:05:23.143 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api) in 7.4108ms
+2026-09-23 14:05:23.143 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api)'
+2026-09-23 14:05:23.145 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/submissions - 400 null application/json; charset=utf-8 10.3362ms
+2026-09-23 14:05:58.724 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/samples - null null
+2026-09-23 14:05:58.725 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:05:58.725 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/samples - 204 null null 0.6455ms
+2026-09-23 14:05:58.729 +03:00 [INF] Request starting HTTP/2 POST https://localhost:44365/api/sessions/Z47CH4/samples - multipart/form-data; boundary=----WebKitFormBoundaryagvFDlapNBYYcLDG 3067598
+2026-09-23 14:05:58.729 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:05:58.730 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.SubmitSample (Breezy.Api)'
+2026-09-23 14:05:58.741 +03:00 [INF] Route matched with {action = "SubmitSample", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] SubmitSample(System.String, System.String, Int32, System.String, System.String, Int32, Microsoft.AspNetCore.Http.IFormFile) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:05:58.876 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.SubmitSample (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:05:58.889 +03:00 [INF] User "3e67687d-4ce5-4c0d-af16-0fc0892be464" submitting file TestSubmit to session Z47CH4
+2026-09-23 14:05:58.894 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:05:58.897 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__get_Item_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."CreatedAt", u."Email", u."PasswordHash", u."Plan", u."Role", u."UpdatedAt", u."UsedStorageBytes", u."UserName", u."StorageQuotaBytes"
+FROM "Users" AS u
+WHERE u."Id" = @__get_Item_0
+LIMIT 1
+2026-09-23 14:06:34.826 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.SubmitSample (Breezy.Api) in 36083.9355ms
+2026-09-23 14:06:34.826 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.SubmitSample (Breezy.Api)'
+2026-09-23 14:06:34.830 +03:00 [INF] Request finished HTTP/2 POST https://localhost:44365/api/sessions/Z47CH4/samples - 500 null application/json; charset=utf-8 36100.9162ms
+2026-09-23 14:06:45.017 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/participants - null null
+2026-09-23 14:06:45.017 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4 - null null
+2026-09-23 14:06:45.017 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:06:45.017 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:06:45.018 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4 - 204 null null 0.7006ms
+2026-09-23 14:06:45.018 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/participants - 204 null null 0.6723ms
+2026-09-23 14:06:45.018 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4 - null null
+2026-09-23 14:06:45.019 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:06:45.019 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/participants - null null
+2026-09-23 14:06:45.019 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4 - 204 null null 0.335ms
+2026-09-23 14:06:45.019 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:06:45.019 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/participants - 204 null null 0.3479ms
+2026-09-23 14:06:45.020 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/participants - null null
+2026-09-23 14:06:45.020 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4 - null null
+2026-09-23 14:06:45.021 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:06:45.021 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:06:45.021 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.GetSession (Breezy.Api)'
+2026-09-23 14:06:45.021 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api)'
+2026-09-23 14:06:45.021 +03:00 [INF] Route matched with {action = "GetSession", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetSession(System.String) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:06:45.021 +03:00 [INF] Route matched with {action = "GetParticipants", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetParticipants(System.String) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:06:45.021 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/participants - null null
+2026-09-23 14:06:45.022 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:06:45.022 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.GetSession (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:06:45.022 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:06:45.022 +03:00 [INF] Getting session by code
+2026-09-23 14:06:45.022 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4 - null null
+2026-09-23 14:06:45.022 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api)'
+2026-09-23 14:06:45.022 +03:00 [INF] Route matched with {action = "GetParticipants", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetParticipants(System.String) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:06:45.023 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:06:45.023 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:06:45.023 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.GetSession (Breezy.Api)'
+2026-09-23 14:06:45.023 +03:00 [INF] Route matched with {action = "GetSession", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetSession(System.String) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:06:45.024 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.GetSession (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:06:45.024 +03:00 [INF] Getting session by code
+2026-09-23 14:06:45.026 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:06:45.026 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:06:45.027 +03:00 [INF] Executed action method Breezy.Controllers.SessionsController.GetSession (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 5.4643ms.
+2026-09-23 14:06:45.028 +03:00 [INF] Executing OkObjectResult, writing value of type 'Breezy.Application.Sessions.DTOs.SessionResponse'.
+2026-09-23 14:06:45.028 +03:00 [INF] Executed action method Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 6.0745ms.
+2026-09-23 14:06:45.028 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.GetSession (Breezy.Api) in 6.7702ms
+2026-09-23 14:06:45.028 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Linq.Enumerable+SelectIListIterator`2[[Breezy.Domain.Sessions.Entities.SessionParticipant, Breezy.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[Breezy.Application.Sessions.DTOs.ParticipantResponse, Breezy.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-09-23 14:06:45.028 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.GetSession (Breezy.Api)'
+2026-09-23 14:06:45.028 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4 - 200 null application/json; charset=utf-8 8.0225ms
+2026-09-23 14:06:45.029 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api) in 7.212ms
+2026-09-23 14:06:45.029 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api)'
+2026-09-23 14:06:45.029 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/participants - 200 null application/json; charset=utf-8 8.5578ms
+2026-09-23 14:06:45.034 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/submissions - null null
+2026-09-23 14:06:45.034 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:06:45.034 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/submissions - 204 null null 0.4056ms
+2026-09-23 14:06:45.037 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/submissions - null null
+2026-09-23 14:06:45.037 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:06:45.037 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api)'
+2026-09-23 14:06:45.038 +03:00 [INF] Route matched with {action = "GetSubmissions", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetSubmissions(System.String) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:06:45.038 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:06:45.038 +03:00 [INF] Getting all submissions from Z47CH4 session
+2026-09-23 14:06:45.044 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:06:45.046 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api) in 8.0268ms
+2026-09-23 14:06:45.046 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api)'
+2026-09-23 14:06:45.047 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/submissions - 400 null application/json; charset=utf-8 10.3625ms
+2026-09-23 14:06:45.118 +03:00 [INF] Executed DbCommand (15ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:06:45.119 +03:00 [INF] Executed DbCommand (15ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:06:45.120 +03:00 [INF] Executed action method Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 96.7452ms.
+2026-09-23 14:06:45.120 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Linq.Enumerable+SelectIListIterator`2[[Breezy.Domain.Sessions.Entities.SessionParticipant, Breezy.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[Breezy.Application.Sessions.DTOs.ParticipantResponse, Breezy.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-09-23 14:06:45.120 +03:00 [INF] Executed action method Breezy.Controllers.SessionsController.GetSession (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 96.5665ms.
+2026-09-23 14:06:45.121 +03:00 [INF] Executing OkObjectResult, writing value of type 'Breezy.Application.Sessions.DTOs.SessionResponse'.
+2026-09-23 14:06:45.121 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api) in 98.2806ms
+2026-09-23 14:06:45.121 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api)'
+2026-09-23 14:06:45.121 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.GetSession (Breezy.Api) in 97.567ms
+2026-09-23 14:06:45.121 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.GetSession (Breezy.Api)'
+2026-09-23 14:06:45.121 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/participants - 200 null application/json; charset=utf-8 99.5996ms
+2026-09-23 14:06:45.121 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4 - 200 null application/json; charset=utf-8 99.0687ms
+2026-09-23 14:06:45.153 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/submissions - null null
+2026-09-23 14:06:45.159 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:06:45.160 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/submissions - 204 null null 6.8367ms
+2026-09-23 14:06:45.161 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/submissions - null null
+2026-09-23 14:06:45.161 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:06:45.162 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api)'
+2026-09-23 14:06:45.162 +03:00 [INF] Route matched with {action = "GetSubmissions", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetSubmissions(System.String) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:06:45.163 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:06:45.163 +03:00 [INF] Getting all submissions from Z47CH4 session
+2026-09-23 14:06:45.166 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:06:45.167 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api) in 5.234ms
+2026-09-23 14:06:45.168 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api)'
+2026-09-23 14:06:45.168 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/submissions - 400 null application/json; charset=utf-8 7.1176ms
+2026-09-23 14:07:01.480 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4 - null null
+2026-09-23 14:07:01.480 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:07:01.480 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4 - 204 null null 0.6427ms
+2026-09-23 14:07:01.481 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/participants - null null
+2026-09-23 14:07:01.481 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:07:01.481 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/participants - 204 null null 0.6321ms
+2026-09-23 14:07:01.483 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4 - null null
+2026-09-23 14:07:01.483 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/participants - null null
+2026-09-23 14:07:01.484 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:07:01.484 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:07:01.484 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api)'
+2026-09-23 14:07:01.484 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4 - null null
+2026-09-23 14:07:01.485 +03:00 [INF] Route matched with {action = "GetParticipants", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetParticipants(System.String) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:07:01.485 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:07:01.485 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4 - 204 null null 0.4338ms
+2026-09-23 14:07:01.485 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.GetSession (Breezy.Api)'
+2026-09-23 14:07:01.485 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/participants - null null
+2026-09-23 14:07:01.485 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:07:01.485 +03:00 [INF] Route matched with {action = "GetSession", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetSession(System.String) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:07:01.485 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/participants - 204 null null 0.2487ms
+2026-09-23 14:07:01.486 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.GetSession (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:07:01.486 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:07:01.486 +03:00 [INF] Getting session by code
+2026-09-23 14:07:01.488 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4 - null null
+2026-09-23 14:07:01.488 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:07:01.489 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.GetSession (Breezy.Api)'
+2026-09-23 14:07:01.489 +03:00 [INF] Route matched with {action = "GetSession", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetSession(System.String) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:07:01.490 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.GetSession (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:07:01.490 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/participants - null null
+2026-09-23 14:07:01.490 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:07:01.490 +03:00 [INF] Getting session by code
+2026-09-23 14:07:01.490 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:07:01.491 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api)'
+2026-09-23 14:07:01.491 +03:00 [INF] Route matched with {action = "GetParticipants", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetParticipants(System.String) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:07:01.491 +03:00 [INF] Executed action method Breezy.Controllers.SessionsController.GetSession (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 4.8062ms.
+2026-09-23 14:07:01.491 +03:00 [INF] Executing OkObjectResult, writing value of type 'Breezy.Application.Sessions.DTOs.SessionResponse'.
+2026-09-23 14:07:01.491 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:07:01.492 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.GetSession (Breezy.Api) in 6.6167ms
+2026-09-23 14:07:01.492 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.GetSession (Breezy.Api)'
+2026-09-23 14:07:01.492 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4 - 200 null application/json; charset=utf-8 8.7505ms
+2026-09-23 14:07:01.493 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:07:01.493 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:07:01.494 +03:00 [INF] Executed action method Breezy.Controllers.SessionsController.GetSession (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 4.2423ms.
+2026-09-23 14:07:01.494 +03:00 [INF] Executed action method Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 7.7493ms.
+2026-09-23 14:07:01.494 +03:00 [INF] Executing OkObjectResult, writing value of type 'Breezy.Application.Sessions.DTOs.SessionResponse'.
+2026-09-23 14:07:01.494 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Linq.Enumerable+SelectIListIterator`2[[Breezy.Domain.Sessions.Entities.SessionParticipant, Breezy.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[Breezy.Application.Sessions.DTOs.ParticipantResponse, Breezy.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-09-23 14:07:01.495 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.GetSession (Breezy.Api) in 5.3934ms
+2026-09-23 14:07:01.495 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.GetSession (Breezy.Api)'
+2026-09-23 14:07:01.495 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api) in 9.7432ms
+2026-09-23 14:07:01.495 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api)'
+2026-09-23 14:07:01.495 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4 - 200 null application/json; charset=utf-8 6.989ms
+2026-09-23 14:07:01.495 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/participants - 200 null application/json; charset=utf-8 11.4197ms
+2026-09-23 14:07:01.496 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:07:01.497 +03:00 [INF] Executed action method Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 5.7785ms.
+2026-09-23 14:07:01.498 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Linq.Enumerable+SelectIListIterator`2[[Breezy.Domain.Sessions.Entities.SessionParticipant, Breezy.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[Breezy.Application.Sessions.DTOs.ParticipantResponse, Breezy.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-09-23 14:07:01.498 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api) in 7.0593ms
+2026-09-23 14:07:01.498 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api)'
+2026-09-23 14:07:01.498 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/participants - 200 null application/json; charset=utf-8 8.6187ms
+2026-09-23 14:07:01.503 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/submissions - null null
+2026-09-23 14:07:01.504 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:07:01.504 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/submissions - 204 null null 0.6011ms
+2026-09-23 14:07:01.507 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/submissions - null null
+2026-09-23 14:07:01.507 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:07:01.507 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/submissions - null null
+2026-09-23 14:07:01.508 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:07:01.508 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api)'
+2026-09-23 14:07:01.508 +03:00 [INF] Route matched with {action = "GetSubmissions", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetSubmissions(System.String) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:07:01.508 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/submissions - 204 null null 0.4162ms
+2026-09-23 14:07:01.508 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:07:01.509 +03:00 [INF] Getting all submissions from Z47CH4 session
+2026-09-23 14:07:01.510 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/submissions - null null
+2026-09-23 14:07:01.510 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:07:01.511 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api)'
+2026-09-23 14:07:01.511 +03:00 [INF] Route matched with {action = "GetSubmissions", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetSubmissions(System.String) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:07:01.511 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:07:01.512 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:07:01.512 +03:00 [INF] Getting all submissions from Z47CH4 session
+2026-09-23 14:07:01.513 +03:00 [INF] Found 0 submissions for session Z47CH4
+2026-09-23 14:07:01.513 +03:00 [INF] Executed action method Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 4.2163ms.
+2026-09-23 14:07:01.513 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Linq.Enumerable+SelectIListIterator`2[[Breezy.Domain.Sessions.Entities.SessionSubmission, Breezy.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[Breezy.Application.Sessions.DTOs.SubmissionResponse, Breezy.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-09-23 14:07:01.513 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api) in 5.3906ms
+2026-09-23 14:07:01.513 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api)'
+2026-09-23 14:07:01.514 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/submissions - 200 null application/json; charset=utf-8 6.7868ms
+2026-09-23 14:07:01.515 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:07:01.516 +03:00 [INF] Found 0 submissions for session Z47CH4
+2026-09-23 14:07:01.516 +03:00 [INF] Executed action method Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 4.26ms.
+2026-09-23 14:07:01.516 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Linq.Enumerable+SelectIListIterator`2[[Breezy.Domain.Sessions.Entities.SessionSubmission, Breezy.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[Breezy.Application.Sessions.DTOs.SubmissionResponse, Breezy.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-09-23 14:07:01.516 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api) in 5.4582ms
+2026-09-23 14:07:01.516 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api)'
+2026-09-23 14:07:01.517 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/submissions - 200 null application/json; charset=utf-8 6.8965ms
+2026-09-23 14:07:17.795 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4 - null null
+2026-09-23 14:07:17.795 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/participants - null null
+2026-09-23 14:07:17.795 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:07:17.795 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:07:17.796 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4 - 204 null null 0.844ms
+2026-09-23 14:07:17.796 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/participants - 204 null null 0.5317ms
+2026-09-23 14:07:17.799 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4 - null null
+2026-09-23 14:07:17.799 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/participants - null null
+2026-09-23 14:07:17.799 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4 - null null
+2026-09-23 14:07:17.800 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:07:17.800 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:07:17.800 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:07:17.800 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4 - 204 null null 0.3671ms
+2026-09-23 14:07:17.800 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/participants - null null
+2026-09-23 14:07:17.801 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:07:17.801 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.GetSession (Breezy.Api)'
+2026-09-23 14:07:17.801 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api)'
+2026-09-23 14:07:17.801 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/participants - 204 null null 0.3893ms
+2026-09-23 14:07:17.801 +03:00 [INF] Route matched with {action = "GetParticipants", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetParticipants(System.String) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:07:17.802 +03:00 [INF] Route matched with {action = "GetSession", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetSession(System.String) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:07:17.802 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:07:17.802 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4 - null null
+2026-09-23 14:07:17.802 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.GetSession (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:07:17.802 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:07:17.802 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.GetSession (Breezy.Api)'
+2026-09-23 14:07:17.802 +03:00 [INF] Route matched with {action = "GetSession", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetSession(System.String) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:07:17.803 +03:00 [INF] Getting session by code
+2026-09-23 14:07:17.803 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.GetSession (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:07:17.803 +03:00 [INF] Getting session by code
+2026-09-23 14:07:17.804 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/participants - null null
+2026-09-23 14:07:17.804 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:07:17.804 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api)'
+2026-09-23 14:07:17.805 +03:00 [INF] Route matched with {action = "GetParticipants", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetParticipants(System.String) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:07:17.805 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:07:17.805 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:07:17.805 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:07:17.806 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:07:17.806 +03:00 [INF] Executed action method Breezy.Controllers.SessionsController.GetSession (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 3.2672ms.
+2026-09-23 14:07:17.806 +03:00 [INF] Executed action method Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 4.2826ms.
+2026-09-23 14:07:17.807 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Linq.Enumerable+SelectIListIterator`2[[Breezy.Domain.Sessions.Entities.SessionParticipant, Breezy.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[Breezy.Application.Sessions.DTOs.ParticipantResponse, Breezy.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-09-23 14:07:17.807 +03:00 [INF] Executed action method Breezy.Controllers.SessionsController.GetSession (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 4.788ms.
+2026-09-23 14:07:17.807 +03:00 [INF] Executing OkObjectResult, writing value of type 'Breezy.Application.Sessions.DTOs.SessionResponse'.
+2026-09-23 14:07:17.807 +03:00 [INF] Executing OkObjectResult, writing value of type 'Breezy.Application.Sessions.DTOs.SessionResponse'.
+2026-09-23 14:07:17.807 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api) in 5.8128ms
+2026-09-23 14:07:17.807 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.GetSession (Breezy.Api) in 4.551ms
+2026-09-23 14:07:17.807 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api)'
+2026-09-23 14:07:17.807 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.GetSession (Breezy.Api)'
+2026-09-23 14:07:17.807 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.GetSession (Breezy.Api) in 5.7062ms
+2026-09-23 14:07:17.807 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4 - 200 null application/json; charset=utf-8 5.5675ms
+2026-09-23 14:07:17.807 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/participants - 200 null application/json; charset=utf-8 8.0155ms
+2026-09-23 14:07:17.807 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.GetSession (Breezy.Api)'
+2026-09-23 14:07:17.808 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:07:17.808 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4 - 200 null application/json; charset=utf-8 8.5276ms
+2026-09-23 14:07:17.808 +03:00 [INF] Executed action method Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 3.462ms.
+2026-09-23 14:07:17.809 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Linq.Enumerable+SelectIListIterator`2[[Breezy.Domain.Sessions.Entities.SessionParticipant, Breezy.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[Breezy.Application.Sessions.DTOs.ParticipantResponse, Breezy.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-09-23 14:07:17.809 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api) in 4.3916ms
+2026-09-23 14:07:17.809 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api)'
+2026-09-23 14:07:17.809 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/participants - 200 null application/json; charset=utf-8 6.1511ms
+2026-09-23 14:07:17.812 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/submissions - null null
+2026-09-23 14:07:17.813 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:07:17.813 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/submissions - 204 null null 0.5544ms
+2026-09-23 14:07:17.815 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/submissions - null null
+2026-09-23 14:07:17.815 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:07:17.816 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api)'
+2026-09-23 14:07:17.816 +03:00 [INF] Route matched with {action = "GetSubmissions", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetSubmissions(System.String) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:07:17.816 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:07:17.816 +03:00 [INF] Getting all submissions from Z47CH4 session
+2026-09-23 14:07:17.816 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/submissions - null null
+2026-09-23 14:07:17.817 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:07:17.817 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/submissions - 204 null null 0.3719ms
+2026-09-23 14:07:17.819 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/submissions - null null
+2026-09-23 14:07:17.819 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:07:17.819 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:07:17.819 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api)'
+2026-09-23 14:07:17.819 +03:00 [INF] Route matched with {action = "GetSubmissions", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetSubmissions(System.String) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:07:17.820 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:07:17.820 +03:00 [INF] Getting all submissions from Z47CH4 session
+2026-09-23 14:07:17.820 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api) in 4.5336ms
+2026-09-23 14:07:17.820 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api)'
+2026-09-23 14:07:17.821 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/submissions - 400 null application/json; charset=utf-8 6.089ms
+2026-09-23 14:07:17.823 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:07:17.824 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api) in 4.268ms
+2026-09-23 14:07:17.824 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api)'
+2026-09-23 14:07:17.824 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/submissions - 400 null application/json; charset=utf-8 5.858ms
+2026-09-23 14:07:19.158 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4 - null null
+2026-09-23 14:07:19.158 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:07:19.158 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/participants - null null
+2026-09-23 14:07:19.158 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:07:19.158 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4 - 204 null null 0.4026ms
+2026-09-23 14:07:19.158 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/participants - 204 null null 0.2474ms
+2026-09-23 14:07:19.160 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/participants - null null
+2026-09-23 14:07:19.160 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4 - null null
+2026-09-23 14:07:19.161 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4 - null null
+2026-09-23 14:07:19.161 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:07:19.161 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:07:19.161 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:07:19.161 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/participants - null null
+2026-09-23 14:07:19.161 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api)'
+2026-09-23 14:07:19.161 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:07:19.161 +03:00 [INF] Route matched with {action = "GetParticipants", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetParticipants(System.String) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:07:19.161 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/participants - 204 null null 0.3291ms
+2026-09-23 14:07:19.161 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4 - 204 null null 0.3774ms
+2026-09-23 14:07:19.161 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.GetSession (Breezy.Api)'
+2026-09-23 14:07:19.162 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:07:19.162 +03:00 [INF] Route matched with {action = "GetSession", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetSession(System.String) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:07:19.162 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.GetSession (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:07:19.162 +03:00 [INF] Getting session by code
+2026-09-23 14:07:19.164 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/participants - null null
+2026-09-23 14:07:19.164 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4 - null null
+2026-09-23 14:07:19.164 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:07:19.164 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:07:19.165 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.GetSession (Breezy.Api)'
+2026-09-23 14:07:19.165 +03:00 [INF] Route matched with {action = "GetSession", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetSession(System.String) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:07:19.165 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api)'
+2026-09-23 14:07:19.166 +03:00 [INF] Route matched with {action = "GetParticipants", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetParticipants(System.String) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:07:19.166 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.GetSession (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:07:19.166 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:07:19.166 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:07:19.166 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:07:19.166 +03:00 [INF] Getting session by code
+2026-09-23 14:07:19.166 +03:00 [INF] Executed action method Breezy.Controllers.SessionsController.GetSession (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 4.5714ms.
+2026-09-23 14:07:19.166 +03:00 [INF] Executed action method Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 4.8761ms.
+2026-09-23 14:07:19.167 +03:00 [INF] Executing OkObjectResult, writing value of type 'Breezy.Application.Sessions.DTOs.SessionResponse'.
+2026-09-23 14:07:19.167 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Linq.Enumerable+SelectIListIterator`2[[Breezy.Domain.Sessions.Entities.SessionParticipant, Breezy.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[Breezy.Application.Sessions.DTOs.ParticipantResponse, Breezy.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-09-23 14:07:19.168 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.GetSession (Breezy.Api) in 5.8233ms
+2026-09-23 14:07:19.168 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.GetSession (Breezy.Api)'
+2026-09-23 14:07:19.168 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api) in 6.4969ms
+2026-09-23 14:07:19.168 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api)'
+2026-09-23 14:07:19.168 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4 - 200 null application/json; charset=utf-8 7.509ms
+2026-09-23 14:07:19.168 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/participants - 200 null application/json; charset=utf-8 7.6778ms
+2026-09-23 14:07:19.169 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:07:19.169 +03:00 [INF] Executed action method Breezy.Controllers.SessionsController.GetSession (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 3.5494ms.
+2026-09-23 14:07:19.170 +03:00 [INF] Executing OkObjectResult, writing value of type 'Breezy.Application.Sessions.DTOs.SessionResponse'.
+2026-09-23 14:07:19.170 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.GetSession (Breezy.Api) in 4.4085ms
+2026-09-23 14:07:19.170 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.GetSession (Breezy.Api)'
+2026-09-23 14:07:19.170 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4 - 200 null application/json; charset=utf-8 6.2234ms
+2026-09-23 14:07:19.170 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:07:19.171 +03:00 [INF] Executed action method Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 5.1645ms.
+2026-09-23 14:07:19.171 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Linq.Enumerable+SelectIListIterator`2[[Breezy.Domain.Sessions.Entities.SessionParticipant, Breezy.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[Breezy.Application.Sessions.DTOs.ParticipantResponse, Breezy.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-09-23 14:07:19.172 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api) in 5.9551ms
+2026-09-23 14:07:19.172 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.GetParticipants (Breezy.Api)'
+2026-09-23 14:07:19.172 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/participants - 200 null application/json; charset=utf-8 7.9327ms
+2026-09-23 14:07:19.177 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/submissions - null null
+2026-09-23 14:07:19.177 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:07:19.177 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/submissions - 204 null null 0.396ms
+2026-09-23 14:07:19.179 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/submissions - null null
+2026-09-23 14:07:19.180 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:07:19.180 +03:00 [INF] Request starting HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/submissions - null null
+2026-09-23 14:07:19.180 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:07:19.181 +03:00 [INF] Request finished HTTP/2 OPTIONS https://localhost:44365/api/sessions/Z47CH4/submissions - 204 null null 0.6318ms
+2026-09-23 14:07:19.181 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api)'
+2026-09-23 14:07:19.181 +03:00 [INF] Route matched with {action = "GetSubmissions", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetSubmissions(System.String) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:07:19.182 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:07:19.182 +03:00 [INF] Getting all submissions from Z47CH4 session
+2026-09-23 14:07:19.182 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/submissions - null null
+2026-09-23 14:07:19.182 +03:00 [INF] CORS policy execution successful.
+2026-09-23 14:07:19.183 +03:00 [INF] Executing endpoint 'Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api)'
+2026-09-23 14:07:19.183 +03:00 [INF] Route matched with {action = "GetSubmissions", controller = "Sessions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult] GetSubmissions(System.String) on controller Breezy.Controllers.SessionsController (Breezy.Api).
+2026-09-23 14:07:19.183 +03:00 [INF] Executing action method Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api) - Validation state: "Valid"
+2026-09-23 14:07:19.183 +03:00 [INF] Getting all submissions from Z47CH4 session
+2026-09-23 14:07:19.184 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:07:19.186 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__code_Value_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."CreatedAt", t."ExpiresAt", t."IsClosedByOwner", t."MaxParticipants", t."Name", t."OwnerName", t."OwnerUserId", t."UpdatedAt", t."Code", s0."Id", s0."CreatedAt", s0."JoinedAt", s0."SessionId", s0."UpdatedAt", s0."UserId", s0."UserName", s1."Id", s1."BlobUrl", s1."CreatedAt", s1."SessionId", s1."SubmittedByUserId", s1."SubmitterName", s1."UpdatedAt", s1."BPM", s1."DurationSeconds", s1."FileName", s1."Genre", s1."Key", s1."SubmittedAt"
+FROM (
+    SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Code"
+    FROM "Sessions" AS s
+    WHERE s."Code" = @__code_Value_0
+    LIMIT 1
+) AS t
+LEFT JOIN "SessionParticipants" AS s0 ON t."Id" = s0."SessionId"
+LEFT JOIN "SessionSubmissions" AS s1 ON t."Id" = s1."SessionId"
+ORDER BY t."Id", s0."Id"
+2026-09-23 14:07:19.186 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api) in 4.7613ms
+2026-09-23 14:07:19.186 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api)'
+2026-09-23 14:07:19.187 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/submissions - 400 null application/json; charset=utf-8 7.8884ms
+2026-09-23 14:07:19.188 +03:00 [INF] Executed action Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api) in 4.8101ms
+2026-09-23 14:07:19.188 +03:00 [INF] Executed endpoint 'Breezy.Controllers.SessionsController.GetSubmissions (Breezy.Api)'
+2026-09-23 14:07:19.188 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/submissions - 400 null application/json; charset=utf-8 6.1361ms
+2026-09-23 14:07:22.501 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/submissions - null null
+2026-09-23 14:07:22.504 +03:00 [INF] Authorization failed. These requirements were not met:
+DenyAnonymousAuthorizationRequirement: Requires an authenticated user.
+2026-09-23 14:07:22.525 +03:00 [INF] AuthenticationScheme: Bearer was challenged.
+2026-09-23 14:07:22.526 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44365/api/sessions/Z47CH4/submissions - 401 null null 24.3717ms
+2026-09-23 14:10:00.081 +03:00 [INF] Application is shutting down...

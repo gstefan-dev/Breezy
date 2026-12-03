@@ -16,7 +16,7 @@ function Sidebar() {
 
     return (
         <div className="sidebar">
-            <div className="logo">Bree<span>zy</span></div>
+            <div className="logo">Rhyon</div>
 
             <NavLink to="/dashboard" className="nav-item">
                 <i className="ti ti-layout-dashboard" /> Dashboard

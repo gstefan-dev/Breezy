@@ -1,0 +1,107 @@
+2026-11-07 19:01:10 [INF] Microsoft.Hosting.Lifetime: Application started. Press Ctrl+C to shut down.
+2026-11-07 19:01:10 [INF] Microsoft.Hosting.Lifetime: Hosting environment: Development
+2026-11-07 19:01:10 [INF] Microsoft.Hosting.Lifetime: Content root path: C:\Users\Administrator\Documents\Practica\Backend\Breezy\Breezy.Api
+2026-11-07 19:01:48 [INF] Breezy.Application.Users.Commands.LoginCommandHandler: Login attempt for stefan@gmail.com
+2026-11-07 19:01:49 [INF] Breezy.Application.Users.Commands.LoginCommandHandler: Login attempt for stefan@gmail.com
+2026-11-07 19:01:52 [INF] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (109ms) [Parameters=[@__email_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."CreatedAt", u."Email", u."PasswordHash", u."Plan", u."Role", u."UpdatedAt", u."UsedStorageBytes", u."UserName", u."StorageQuotaBytes"
+FROM "Users" AS u
+WHERE u."Email" = @__email_0
+LIMIT 1
+2026-11-07 19:01:52 [INF] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (109ms) [Parameters=[@__email_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."CreatedAt", u."Email", u."PasswordHash", u."Plan", u."Role", u."UpdatedAt", u."UsedStorageBytes", u."UserName", u."StorageQuotaBytes"
+FROM "Users" AS u
+WHERE u."Email" = @__email_0
+LIMIT 1
+2026-11-07 19:01:52 [INF] Breezy.Application.Users.Commands.LoginCommandHandler: User stefan@gmail.com logged in successfully
+2026-11-07 19:01:52 [INF] Breezy.Application.Users.Commands.LoginCommandHandler: User stefan@gmail.com logged in successfully
+2026-11-07 19:01:52 [INF] Serilog.AspNetCore.RequestLoggingMiddleware: HTTP POST /api/users/login responded 200 in 3350.7855 ms
+2026-11-07 19:01:52 [INF] Serilog.AspNetCore.RequestLoggingMiddleware: HTTP POST /api/users/login responded 200 in 4667.2807 ms
+2026-11-07 19:01:53 [INF] Breezy.Application.SoundPacks.Queries.GetUserSoundPacksQueryHandler: Getting SoundPacks for UserId: "319873e6-fda5-4641-9da4-2e6e8902e1a2"
+2026-11-07 19:01:53 [INF] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (14ms) [Parameters=[@__id_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT s."Id", s."CreatedAt", s."Description", s."Genre", s."Mood", s."OwnerName", s."OwnerUserId", s."PackCategory", s."PackName", s."UpdatedAt", s."LastExport_BlobUrl", s."LastExport_ExportedAt", s."LastExport_Format"
+FROM "SoundPacks" AS s
+WHERE s."OwnerUserId" = @__id_0
+2026-11-07 19:01:53 [INF] Breezy.Application.SoundPacks.Queries.GetUserSoundPacksQueryHandler: Found 3 SoundPacks for UserId: "319873e6-fda5-4641-9da4-2e6e8902e1a2"
+2026-11-07 19:01:53 [INF] Serilog.AspNetCore.RequestLoggingMiddleware: HTTP GET /api/soundpacks/user responded 200 in 234.3340 ms
+2026-11-07 19:01:53 [INF] Breezy.Application.SoundPacks.Queries.GetUserSoundPacksQueryHandler: Getting SoundPacks for UserId: "319873e6-fda5-4641-9da4-2e6e8902e1a2"
+2026-11-07 19:01:53 [INF] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (3ms) [Parameters=[@__id_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT s."Id", s."CreatedAt", s."Description", s."Genre", s."Mood", s."OwnerName", s."OwnerUserId", s."PackCategory", s."PackName", s."UpdatedAt", s."LastExport_BlobUrl", s."LastExport_ExportedAt", s."LastExport_Format"
+FROM "SoundPacks" AS s
+WHERE s."OwnerUserId" = @__id_0
+2026-11-07 19:01:53 [INF] Breezy.Application.SoundPacks.Queries.GetUserSoundPacksQueryHandler: Found 3 SoundPacks for UserId: "319873e6-fda5-4641-9da4-2e6e8902e1a2"
+2026-11-07 19:01:53 [INF] Serilog.AspNetCore.RequestLoggingMiddleware: HTTP GET /api/soundpacks/user responded 200 in 8.0568 ms
+2026-11-07 19:01:59 [INF] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (8ms) [Parameters=[@__id_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."CreatedAt", p."CurrentVersionNumber", p."LocalPath", p."OwnerUserId", p."ProjectName", p."UpdatedAt", p."CurrentHash"
+FROM "Projects" AS p
+WHERE p."OwnerUserId" = @__id_0
+2026-11-07 19:01:59 [INF] Serilog.AspNetCore.RequestLoggingMiddleware: HTTP GET /api/projects/user responded 200 in 74.4710 ms
+2026-11-07 19:01:59 [INF] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (3ms) [Parameters=[@__id_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."CreatedAt", p."CurrentVersionNumber", p."LocalPath", p."OwnerUserId", p."ProjectName", p."UpdatedAt", p."CurrentHash"
+FROM "Projects" AS p
+WHERE p."OwnerUserId" = @__id_0
+2026-11-07 19:01:59 [INF] Serilog.AspNetCore.RequestLoggingMiddleware: HTTP GET /api/projects/user responded 200 in 8.1338 ms
+2026-11-07 19:02:01 [INF] Breezy.Application.SoundPacks.Queries.GetUserSoundPacksQueryHandler: Getting SoundPacks for UserId: "319873e6-fda5-4641-9da4-2e6e8902e1a2"
+2026-11-07 19:02:01 [INF] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT s."Id", s."CreatedAt", s."Description", s."Genre", s."Mood", s."OwnerName", s."OwnerUserId", s."PackCategory", s."PackName", s."UpdatedAt", s."LastExport_BlobUrl", s."LastExport_ExportedAt", s."LastExport_Format"
+FROM "SoundPacks" AS s
+WHERE s."OwnerUserId" = @__id_0
+2026-11-07 19:02:01 [INF] Breezy.Application.SoundPacks.Queries.GetUserSoundPacksQueryHandler: Found 3 SoundPacks for UserId: "319873e6-fda5-4641-9da4-2e6e8902e1a2"
+2026-11-07 19:02:01 [INF] Serilog.AspNetCore.RequestLoggingMiddleware: HTTP GET /api/soundpacks/user responded 200 in 10.4454 ms
+2026-11-07 19:02:01 [INF] Breezy.Application.SoundPacks.Queries.GetUserSoundPacksQueryHandler: Getting SoundPacks for UserId: "319873e6-fda5-4641-9da4-2e6e8902e1a2"
+2026-11-07 19:02:01 [INF] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (2ms) [Parameters=[@__id_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT s."Id", s."CreatedAt", s."Description", s."Genre", s."Mood", s."OwnerName", s."OwnerUserId", s."PackCategory", s."PackName", s."UpdatedAt", s."LastExport_BlobUrl", s."LastExport_ExportedAt", s."LastExport_Format"
+FROM "SoundPacks" AS s
+WHERE s."OwnerUserId" = @__id_0
+2026-11-07 19:02:01 [INF] Breezy.Application.SoundPacks.Queries.GetUserSoundPacksQueryHandler: Found 3 SoundPacks for UserId: "319873e6-fda5-4641-9da4-2e6e8902e1a2"
+2026-11-07 19:02:01 [INF] Serilog.AspNetCore.RequestLoggingMiddleware: HTTP GET /api/soundpacks/user responded 200 in 6.6361 ms
+2026-11-07 19:02:02 [INF] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (22ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Visibility", s."Code", s1."Id", s1."ArchivedAt", s1."CreatedAt", s1."ExitReason", s1."JoinedAt", s1."LeftAt", s1."SessionId", s1."UpdatedAt", s1."UserId", s1."UserName"
+FROM "Sessions" AS s
+LEFT JOIN "SessionParticipants" AS s1 ON s."Id" = s1."SessionId"
+WHERE EXISTS (
+    SELECT 1
+    FROM "SessionParticipants" AS s0
+    WHERE s."Id" = s0."SessionId" AND s0."UserId" = @__userId_0 AND s0."ArchivedAt" IS NULL)
+ORDER BY s."CreatedAt" DESC, s."Id"
+2026-11-07 19:02:03 [INF] Serilog.AspNetCore.RequestLoggingMiddleware: HTTP GET /api/sessions/user responded 200 in 337.3124 ms
+2026-11-07 19:02:03 [INF] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (6ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Visibility", s."Code", s1."Id", s1."ArchivedAt", s1."CreatedAt", s1."ExitReason", s1."JoinedAt", s1."LeftAt", s1."SessionId", s1."UpdatedAt", s1."UserId", s1."UserName"
+FROM "Sessions" AS s
+LEFT JOIN "SessionParticipants" AS s1 ON s."Id" = s1."SessionId"
+WHERE EXISTS (
+    SELECT 1
+    FROM "SessionParticipants" AS s0
+    WHERE s."Id" = s0."SessionId" AND s0."UserId" = @__userId_0 AND s0."ArchivedAt" IS NULL)
+ORDER BY s."CreatedAt" DESC, s."Id"
+2026-11-07 19:02:03 [INF] Serilog.AspNetCore.RequestLoggingMiddleware: HTTP GET /api/sessions/user responded 200 in 12.6370 ms
+2026-11-07 19:02:03 [INF] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."CreatedAt", p."CurrentVersionNumber", p."LocalPath", p."OwnerUserId", p."ProjectName", p."UpdatedAt", p."CurrentHash"
+FROM "Projects" AS p
+WHERE p."OwnerUserId" = @__id_0
+2026-11-07 19:02:03 [INF] Serilog.AspNetCore.RequestLoggingMiddleware: HTTP GET /api/projects/user responded 200 in 8.3764 ms
+2026-11-07 19:02:03 [INF] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (2ms) [Parameters=[@__id_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."CreatedAt", p."CurrentVersionNumber", p."LocalPath", p."OwnerUserId", p."ProjectName", p."UpdatedAt", p."CurrentHash"
+FROM "Projects" AS p
+WHERE p."OwnerUserId" = @__id_0
+2026-11-07 19:02:03 [INF] Serilog.AspNetCore.RequestLoggingMiddleware: HTTP GET /api/projects/user responded 200 in 8.0702 ms
+2026-11-07 19:02:04 [INF] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (2ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Visibility", s."Code", s1."Id", s1."ArchivedAt", s1."CreatedAt", s1."ExitReason", s1."JoinedAt", s1."LeftAt", s1."SessionId", s1."UpdatedAt", s1."UserId", s1."UserName"
+FROM "Sessions" AS s
+LEFT JOIN "SessionParticipants" AS s1 ON s."Id" = s1."SessionId"
+WHERE EXISTS (
+    SELECT 1
+    FROM "SessionParticipants" AS s0
+    WHERE s."Id" = s0."SessionId" AND s0."UserId" = @__userId_0 AND s0."ArchivedAt" IS NULL)
+ORDER BY s."CreatedAt" DESC, s."Id"
+2026-11-07 19:02:04 [INF] Serilog.AspNetCore.RequestLoggingMiddleware: HTTP GET /api/sessions/user responded 200 in 9.1138 ms
+2026-11-07 19:02:04 [INF] Microsoft.EntityFrameworkCore.Database.Command: Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT s."Id", s."CreatedAt", s."ExpiresAt", s."IsClosedByOwner", s."MaxParticipants", s."Name", s."OwnerName", s."OwnerUserId", s."UpdatedAt", s."Visibility", s."Code", s1."Id", s1."ArchivedAt", s1."CreatedAt", s1."ExitReason", s1."JoinedAt", s1."LeftAt", s1."SessionId", s1."UpdatedAt", s1."UserId", s1."UserName"
+FROM "Sessions" AS s
+LEFT JOIN "SessionParticipants" AS s1 ON s."Id" = s1."SessionId"
+WHERE EXISTS (
+    SELECT 1
+    FROM "SessionParticipants" AS s0
+    WHERE s."Id" = s0."SessionId" AND s0."UserId" = @__userId_0 AND s0."ArchivedAt" IS NULL)
+ORDER BY s."CreatedAt" DESC, s."Id"
+2026-11-07 19:02:04 [INF] Serilog.AspNetCore.RequestLoggingMiddleware: HTTP GET /api/sessions/user responded 200 in 6.6192 ms

@@ -38,7 +38,7 @@ function Login() {
     return (
         <div className="auth-page">
             <div className="auth-card">
-                <div className="auth-logo">Bree<span>zy</span></div>
+                <div className="auth-logo">Rhyon</div>
                 <form onSubmit={handleSubmit}>
                     <div>
                         <label htmlFor="email">Email</label>
