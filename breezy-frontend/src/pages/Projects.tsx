@@ -5,6 +5,7 @@ import { API_BASE_URL } from "../config/api";
 import PageHeader from "../components/layout/PageHeader";
 import { computeHash } from "../utils/files";
 import { Plus } from "@phosphor-icons/react";
+import CoverArt from "../components/ui/CoverArt";
 
 interface Project {
     id: string;
@@ -142,9 +143,12 @@ function Projects() {
                             {projects.map((project) => (
                                 <tr key={project.id}>
                                     <td>
-                                        <NavLink to={`/projects/${project.id}`} style={{ fontWeight: 500 }}>
-                                            {project.projectName}
-                                        </NavLink>
+                                        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                                            <CoverArt name={project.projectName} size={32} />
+                                            <NavLink to={`/projects/${project.id}`} style={{ fontWeight: 500 }}>
+                                                {project.projectName}
+                                            </NavLink>
+                                        </div>
                                     </td>
                                     <td>{new Date(project.createdAt).toLocaleDateString()}</td>
                                 </tr>
