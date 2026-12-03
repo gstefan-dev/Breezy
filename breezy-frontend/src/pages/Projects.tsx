@@ -8,7 +8,7 @@ import { Plus } from "@phosphor-icons/react";
 import CoverArt from "../components/ui/CoverArt";
 import Button from "../components/ui/Button";
 import TextField from "../components/ui/TextField";
-
+import FileDrop from "../components/ui/FileDrop";
 interface Project {
     id: string;
     projectName: string;
@@ -52,7 +52,10 @@ function Projects() {
 
     async function handleCreate(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
-        if (!file) return;
+        if (!file) {
+            setCreateError("Choose a project file first.");
+            return;
+        }
 
         setCreateError("");
         setCreating(true);
@@ -106,15 +109,13 @@ function Projects() {
                                 onChange={(e) => setProjectName(e.target.value)}
                                 required
                             />
-                            <div>
-                                <label htmlFor="file">Project File</label>
-                                <input
-                                    id="file"
-                                    type="file"
-                                    onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-                                    required
-                                />
-                            </div>
+                            <FileDrop
+                                label="Project file"
+                                hint="FL Studio, Ableton, Logic or any project file"
+                                file={file}
+                                onFile={setFile}
+                                onClear={() => setFile(null)}
+                            />
                             {createError && <p style={{ color: "var(--danger)", fontSize: 13 }}>{createError}</p>}
                             <Button type="submit" variant="primary" loading={creating}>
                                 Create project
