@@ -24,18 +24,8 @@ public class GetProjectQueryHandler : IRequestHandler<GetProjectQuery, ProjectRe
 
         var project = await _projectRepository.GetByIdAsync(query.ProjectId);
 
-        if (project == null)
-        {
-            _logger.LogWarning("Project {ProjectId} not found", query.ProjectId);
-            throw new DomainException("Project not found");
-        }
-        
-        if (project.OwnerUserId != query.UserId)
-        {
-            _logger.LogWarning("User {UserId} unauthorized to access project {ProjectId}", 
-                query.UserId, query.ProjectId);
-            throw new DomainException("You don't have access to this project");
-        }
+        if (project == null || project.OwnerUserId != query.UserId)
+            throw new NotFoundException("Project not found");
         
         _logger.LogInformation("Project {ProjectId} retrieved successfully", query.ProjectId);
 

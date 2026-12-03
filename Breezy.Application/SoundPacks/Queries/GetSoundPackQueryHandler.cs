@@ -26,13 +26,13 @@ public class GetSoundPackQueryHandler : IRequestHandler<GetSoundPackQuery, Sound
         if (soundPack ==  null)
         {
             _logger.LogWarning("SoundPack {SoundPackId} not found", query.SoundPackId);
-            throw new DomainException("SoundPack dont exist");
+            throw new NotFoundException("SoundPack dont exist");
         }
 
         if (soundPack.OwnerUserId != query.UserId)
         {
             _logger.LogWarning("User {UserId} is not owner of SoundPack {SoundPackId}", query.UserId, query.SoundPackId);
-            throw new DomainException("User is not the soundpack's Owner");
+            throw new NotFoundException("User is not the soundpack's Owner");
         }
         
         _logger.LogInformation("SoundPack {SoundPackId} retrieved successfully", query.SoundPackId);

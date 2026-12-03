@@ -31,7 +31,7 @@ public class AddParticipantCommandHandler : IRequestHandler<AddParticipantComman
         if (session == null)
         {
             _logger.LogWarning("Session not found for SessionCode: {SessionCode} ", code);
-            throw new DomainException("Session not found");
+            throw new NotFoundException("Session not found");
         }
 
         var user = await _userRepository.GetUserByIdAsync(request.UserId);
@@ -39,7 +39,7 @@ public class AddParticipantCommandHandler : IRequestHandler<AddParticipantComman
         if (user == null)
         {
             _logger.LogWarning("User not found for SessionCode: {SessionCode}", code);
-            throw new DomainException("User not found");
+            throw new NotFoundException("User not found");
         }
         
         var wasParticipantBefore = session.Participants.Any(p => p.UserId == user.Id);

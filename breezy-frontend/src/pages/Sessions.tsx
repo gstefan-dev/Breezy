@@ -116,7 +116,7 @@ function Sessions() {
 
             if (!response.ok) {
                 const body = await response.json().catch(() => null);
-                setJoinError(body?.error ?? "Could not join session. Check the code.");
+                setJoinError(body?.detail ?? body?.error ?? "Could not join session. Check the code.");
                 return;
             }
 
@@ -140,7 +140,7 @@ function Sessions() {
             loadSessions();
         } else {
             const body = await response.json().catch(() => null);
-            setActionError(body?.error ?? `Could not ${action} session.`);
+            setActionError(body?.detail ?? body?.error?? `Could not ${action} session.`);
         }
     }
 

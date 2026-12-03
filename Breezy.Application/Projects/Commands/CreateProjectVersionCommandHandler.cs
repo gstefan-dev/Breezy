@@ -33,32 +33,32 @@ public class CreateProjectVersionCommandHandler : IRequestHandler<CreateProjectV
         if (project is null)
         {
             _logger.LogWarning("Project {ProjectId} not found", request.ProjectId);
-            throw new DomainException("Project doesnt exist");
+            throw new NotFoundException("Project doesnt exist");
         }
 
         var user = await _userRepository.GetUserByIdAsync(request.UserId);
         if (user is null)
         {
             _logger.LogWarning("User {UserId} not found", request.UserId);
-            throw new DomainException("User doesnt exist");
+            throw new NotFoundException("User doesnt exist");
         }
 
         if (project.OwnerUserId != user.Id)
         {
             _logger.LogWarning("User {UserId} is not the owner of project {ProjectId}", user.Id, project.Id);
-            throw new DomainException("User is not the project owner");
+            throw new NotFoundException("User is not the project owner");
         }
 
         if (project.CurrentHash.Value == request.NewHash)
         {
             _logger.LogWarning("Project {ProjectId} has not changed since the last version", project.Id);
-            throw new DomainException("File has not changed since the last version");
+            throw new DomainException("This file is the same as the latest version.");
         }
 
         if (!user.HasAvailableStorage(request.FileSize))
         {
             _logger.LogWarning("User {OwnerId} has insufficient storage", user.Id);
-            throw new DomainException("User dont have storage");
+            throw new DomainException("Not enough storage. Delete some files or upgrade your plan.");
         }
 
         var blobName = $"{request.UserId}/{Guid.NewGuid()}_{project.ProjectName}";
@@ -68,7 +68,7 @@ public class CreateProjectVersionCommandHandler : IRequestHandler<CreateProjectV
         if (url == null)
         {
             _logger.LogWarning("Failed to get URL for blob {BlobName}", blobName);
-            throw new DomainException("Failed to get file URL");
+            throw new InvalidOperationException("Failed to get file URL");
         }
 
         project.CreateNewVersionIfChanged(new ProjectHash(request.NewHash), url, request.FileSize);

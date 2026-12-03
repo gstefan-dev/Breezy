@@ -26,14 +26,14 @@ public class GetProjectVersionQueryHandler : IRequestHandler<GetProjectVersionQu
         if (project == null)
         {
             _logger.LogWarning("Project {ProjectId} not found", query.ProjectId);
-            throw new DomainException("Project not found");
+            throw new NotFoundException("Project not found");
         }
 
         if (project.OwnerUserId != query.UserId)
         {
             _logger.LogWarning("User {UserId} unauthorized to access project {ProjectId}", 
                 query.UserId, query.ProjectId);
-            throw new DomainException("You don't have access to this project");
+            throw new NotFoundException("You don't have access to this project");
         }
 
         var version = project.GetLatestVersion();

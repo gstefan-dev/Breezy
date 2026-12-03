@@ -87,7 +87,7 @@ public class DawProject : Entity
     {
         var version = _versions.FirstOrDefault(v => v.VersionNumber == versionNumber);
         if (version == null)
-            throw new DomainException($"Version {versionNumber} not found");
+            throw new NotFoundException($"Version {versionNumber} not found");
         return version;
     }
 

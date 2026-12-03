@@ -37,27 +37,27 @@ public class SubmitSampleCommandHandler : IRequestHandler<SubmitSampleCommand, S
         if (session == null)
         {
             _logger.LogWarning("Session not found for SessionCode: {SessionCode} ", sessionCode);
-            throw new DomainException("Session not found");
+            throw new NotFoundException("Session not found");
         }
         
         var user = await _userRepository.GetUserByIdAsync(request.UserId);
         if (user == null)
         {
             _logger.LogWarning("User not found for UserId: {UserId}", request.UserId);
-            throw new DomainException("User not found");
+            throw new NotFoundException("User not found");
         }
 
         if (!user.HasAvailableStorage(request.FileSize))
         {
             _logger.LogWarning("User {UserId} has insufficient storage", request.UserId);
-            throw new DomainException("Insufficient storage space");
+            throw new DomainException("The session owner is out of storage. Try again later");
         }
         var blobName = $"{request.UserId}/{Guid.NewGuid()}_{request.FileName}";
         await _azureBlobServiceRepo.UploadAsync(blobName, request.FileContent, request.ContentType);
 
         var url = await _azureBlobServiceRepo.GetUrlAsync(blobName);
         if (url == null)
-            throw new DomainException("Failed to get file URL");
+            throw new InvalidOperationException("Failed to get file URL");
 
         var submissionMetadata = new SubmissionMetadata(request.FileName, request.DurationSeconds, request.BPM, request.Genre,
             request.Key, DateTime.UtcNow);

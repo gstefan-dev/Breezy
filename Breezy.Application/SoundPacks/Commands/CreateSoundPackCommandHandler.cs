@@ -33,7 +33,7 @@ public class CreateSoundPackCommandHandler : IRequestHandler<CreateSoundPackComm
         if (user == null)
         {
             _logger.LogWarning("User with {OwnerId} not found", request.UserId);
-            throw new DomainException("User not found");
+            throw new NotFoundException("User not found");
         }
 
         var soundPack = SoundPack.Create(user.Id, user.UserName, request.PackName, request.Description, request.Genre,

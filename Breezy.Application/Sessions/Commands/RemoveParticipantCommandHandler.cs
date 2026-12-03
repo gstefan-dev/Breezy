@@ -20,7 +20,7 @@ public class RemoveParticipantCommandHandler : IRequestHandler<RemoveParticipant
     public async Task Handle(RemoveParticipantCommand request, CancellationToken cancellationToken)
     {
         var session = await _sessionRepository.GetByCodeAsync(new SessionCode(request.SessionCode))
-                      ?? throw new DomainException("Session not found");
+                      ?? throw new NotFoundException("Session not found");
 
         session.RemoveParticipant(request.OwnerId, request.ParticipantUserId);
         await _sessionRepository.UpdateAsync(session);

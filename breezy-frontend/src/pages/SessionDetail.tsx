@@ -94,7 +94,7 @@ function SessionDetail() {
 
         if (!response.ok) {
             const body = await response.json().catch(() => null);
-            setActionError(body?.error ?? fallbackError);
+            setActionError(body?.detail ?? body?.error ?? fallbackError);
             return false;
         }
         return true;

@@ -27,7 +27,7 @@ public class CloseSessionCommandHandler : IRequestHandler<CloseSessionCommand, S
         if (session == null)
         {
             _logger.LogWarning("Session not found for SessionCode: {SessionCode} ", sessionCode);
-            throw new DomainException("Session not found");
+            throw new NotFoundException("Session not found");
         }
         
         session.CloseByOwner(request.UserId);

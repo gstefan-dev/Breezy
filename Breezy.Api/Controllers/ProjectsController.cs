@@ -36,29 +36,20 @@ public class ProjectsController : ApiControllerBase
         [FromForm] string hash,
         IFormFile file)
     {
-        try
-        {
-            await using var stream = file.OpenReadStream();
-        
-            var command = new CreateProjectCommand(
-                CurrentUserId,
-                projectName,
-                null,
-                hash,
-                stream,
-                file.ContentType,
-                file.Length,
-                file.FileName
-                
-            );
-        
-            var result = await _mediator.Send(command);
-            return CreatedAtAction(nameof(GetProject), new { id = result.Id }, result);
-        }
-        catch (Exception ex)
-        {
-            return StatusCode(500, new { error = ex.Message, innerError = ex.InnerException?.Message });
-        }
+        await using var stream = file.OpenReadStream();
+
+        var command = new CreateProjectCommand(
+            CurrentUserId,
+            projectName,
+            null,
+            hash,
+            stream,
+            file.ContentType,
+            file.Length,
+            file.FileName);
+
+        var result = await _mediator.Send(command);
+        return CreatedAtAction(nameof(GetProject), new { id = result.Id }, result);
     }
     
     [HttpGet]

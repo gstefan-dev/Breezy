@@ -26,7 +26,7 @@ public class GetUserQueryHandler : IRequestHandler<GetUserQuery, UserResponse>
         if (user == null)
         {
             _logger.LogWarning("User {UserId} not found", query.UserId);
-            throw new DomainException("User not found");
+            throw new NotFoundException("User not found");
         }
         
         _logger.LogInformation("User {UserId} retrieved successfully", query.UserId);

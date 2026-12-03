@@ -25,17 +25,8 @@ public class AddChangelogToVersionCommandHandler : IRequestHandler<AddChangelogT
 
         var project = await _projectRepository.GetByIdAsync(request.ProjectId);
 
-        if (project == null)
-        {
-            _logger.LogWarning("Project {ProjectId} not found", request.ProjectId);
-            throw new DomainException("Project not found");
-        }
-        
-        if (project.OwnerUserId != request.UserId)
-        {
-            _logger.LogWarning("User {UserId} is not the owner of project {ProjectId}", request.UserId, request.ProjectId);
-            throw new DomainException("User is not the project owner");
-        }
+        if (project == null || project.OwnerUserId != request.UserId)
+            throw new NotFoundException("Project not found");
 
         project.AddChangeLogToVersion(request.VersionNumber, request.Changelog);
         await _projectRepository.UpdateAsync(project);

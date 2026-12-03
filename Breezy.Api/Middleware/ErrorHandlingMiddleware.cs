@@ -1,4 +1,5 @@
 using Breezy.Domain.Shared;
+using Microsoft.AspNetCore.Mvc;
 
 namespace Breezy.Middleware;
 
@@ -29,34 +30,39 @@ public class ErrorHandlingMiddleware
 
     private async Task HandleExceptionAsync(HttpContext context, Exception exception)
     {
-        var statusCode = exception switch
+        var (status, title) = exception switch
         {
-            DomainException => StatusCodes.Status400BadRequest,
-            UnauthorizedAccessException => StatusCodes.Status401Unauthorized,
-            _ => StatusCodes.Status500InternalServerError
+            NotFoundException => (StatusCodes.Status404NotFound, "Not found"),
+            ForbiddenException => (StatusCodes.Status403Forbidden, "Forbidden"),
+            DomainException => (StatusCodes.Status400BadRequest, "Request not valid"),
+            UnauthorizedAccessException => (StatusCodes.Status401Unauthorized, "Unauthorized"),
+            _ => (StatusCodes.Status500InternalServerError, "Server error")
         };
 
-        if (statusCode == StatusCodes.Status500InternalServerError)
-        {
+        if (status == StatusCodes.Status500InternalServerError)
             _logger.LogError(exception, "Unhandled exception on {Method} {Path}",
                 context.Request.Method, context.Request.Path);
-        }
         else
-        {
             _logger.LogWarning("Handled exception on {Method} {Path}: {Message}",
                 context.Request.Method, context.Request.Path, exception.Message);
-        }
 
-        var message = statusCode switch
+        var detail = status == StatusCodes.Status500InternalServerError && !_env.IsDevelopment()
+            ? "Something went wrong on our side. Try again in a moment."
+            : exception.Message;
+
+        if (context.Response.HasStarted)
+            return;
+
+        var problem = new ProblemDetails
         {
-            StatusCodes.Status500InternalServerError when !_env.IsDevelopment()
-                => "A apărut o eroare internă. Încercați din nou.",
-            _ => exception.Message
+            Status = status,
+            Title = title,
+            Detail = detail,
+            Instance = context.Request.Path
         };
+        problem.Extensions["traceId"] = context.TraceIdentifier;
 
-        context.Response.ContentType = "application/json";
-        context.Response.StatusCode = statusCode;
-
-        await context.Response.WriteAsJsonAsync(new { error = message, statusCode });
+        context.Response.StatusCode = status;
+        await context.Response.WriteAsJsonAsync(problem, (System.Text.Json.JsonSerializerOptions?)null, "application/problem+json");
     }
 }

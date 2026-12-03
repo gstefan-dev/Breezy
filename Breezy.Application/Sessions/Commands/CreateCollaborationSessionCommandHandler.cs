@@ -29,7 +29,7 @@ public class CreateCollaborationSessionCommandHandler : IRequestHandler<CreateCo
         if (user == null)
         {
             _logger.LogWarning("User not found for HostId: {HostId}", request.HostId);
-            throw new DomainException("Host user not found");
+            throw new NotFoundException("Host user not found");
         }
 
         var session = CollaborationSession.Create(

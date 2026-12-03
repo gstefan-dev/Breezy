@@ -30,7 +30,7 @@ public class GetSessionSubmissionsQueryHandler : IRequestHandler<GetSessionSubmi
         if (session == null)
         {
             _logger.LogWarning("Session with {SessionCode} code not found", sessionCode);
-            throw new DomainException("Session not found");
+            throw new NotFoundException("Session not found");
         }
 
         var submissions = session.GetVisibleSubmissions(query.OwnerId);

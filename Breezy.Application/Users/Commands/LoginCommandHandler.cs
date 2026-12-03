@@ -30,7 +30,7 @@ public class LoginCommandHandler : IRequestHandler<LoginCommand, string>
         if (existingUser == null)
         {
             _logger.LogWarning("User with email {Email} not found", request.Email);
-            throw new DomainException("Invalid credentials");
+            throw new DomainException("Email or password is incorrect.");
 
         }
 
@@ -39,7 +39,7 @@ public class LoginCommandHandler : IRequestHandler<LoginCommand, string>
         if (password == false)
         {
             _logger.LogWarning("Password is wrong");
-            throw new DomainException("Invalid credentials");
+            throw new DomainException("Email or password is incorrect.");
 
         }
 

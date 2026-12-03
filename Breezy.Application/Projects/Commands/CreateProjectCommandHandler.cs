@@ -31,13 +31,13 @@ public class CreateProjectCommandHandler : IRequestHandler<CreateProjectCommand,
         if (user == null)
         {
             _logger.LogWarning("User with {OwnerId} not found", request.OwnerId);
-            throw new DomainException("User not found");
+            throw new NotFoundException("User not found");
         }
         
         if (!user.HasAvailableStorage(request.FileSize))
         {
             _logger.LogWarning("User {OwnerId} has insufficient storage", request.OwnerId);
-            throw new DomainException("User dont have storage");
+            throw new DomainException("Not enough storage. Delete some files or upgrade your plan.");
         }
         
         var extension = Path.GetExtension(request.FileName);
@@ -49,7 +49,7 @@ public class CreateProjectCommandHandler : IRequestHandler<CreateProjectCommand,
         if (url == null)
         {
             _logger.LogWarning("Url is null");
-            throw new DomainException("Url is null");
+            throw new InvalidOperationException("Url is null");
         }
         
         var projectHash = new ProjectHash(request.Hash);

@@ -20,7 +20,7 @@ public class ArchiveSessionCommandHandler : IRequestHandler<ArchiveSessionComman
     public async Task Handle(ArchiveSessionCommand request, CancellationToken cancellationToken)
     {
         var session = await _sessionRepository.GetByCodeAsync(new SessionCode(request.SessionCode))
-                      ?? throw new DomainException("Session not found");
+                      ?? throw new NotFoundException("Session not found");
 
         session.ArchiveForUser(request.UserId);
         await _sessionRepository.UpdateAsync(session);

@@ -33,27 +33,27 @@ public class ExportSoundPackCommandHandler : IRequestHandler<ExportSoundPackComm
         if (soundPack == null)
         {
             _logger.LogWarning("SoundPack {SoundPackId} not found", request.SoundPackId);
-            throw new DomainException("SoundPack dont exist");
+            throw new NotFoundException("SoundPack dont exist");
         }
 
         var user = await _userRepository.GetUserByIdAsync(request.UserId);
         if (user == null)
         {
             _logger.LogWarning("User with {OwnerId} not found", request.UserId);
-            throw new DomainException("User not found");
+            throw new NotFoundException("User not found");
         }
 
         if (soundPack.OwnerUserId != user.Id)
         {
             _logger.LogWarning("User {UserId} is not owner of SoundPack {SoundPackId}", request.UserId,
                 request.SoundPackId);
-            throw new DomainException("User is not the soundpack's Owner");
+            throw new NotFoundException("User is not the soundpack's Owner");
         }
 
         if (!soundPack.IsReadyToExport())
         {
             _logger.LogWarning("SoundPack {SoundPackId} has no files to export", request.SoundPackId);
-            throw new DomainException("SoundPack has no files to export");
+            throw new DomainException("Add at least one sound before exporting.");
         }
 
         if (request.ExportFormat != ExportFormatEnum.Zip)
@@ -80,7 +80,7 @@ public class ExportSoundPackCommandHandler : IRequestHandler<ExportSoundPackComm
         if (url == null)
         {
             _logger.LogWarning("Failed to get URL for export {BlobName}", blobName);
-            throw new DomainException("Failed to get export URL");
+            throw new InvalidOperationException("Failed to get export URL");
         }
 
         var export = new SoundPackExport(soundPack.Id, request.ExportFormat, url);

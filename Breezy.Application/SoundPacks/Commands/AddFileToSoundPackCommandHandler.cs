@@ -32,7 +32,7 @@ public class AddFileToSoundPackCommandHandler : IRequestHandler<AddFileToSoundPa
         if (soundPack ==  null)
         {
             _logger.LogWarning("SoundPack {SoundPackId} not found", request.SoundPackId);
-            throw new DomainException("SoundPack dont exist");
+            throw new NotFoundException("SoundPack dont exist");
         }
         
         var user = await _userRepository.GetUserByIdAsync(request.UserId);
@@ -40,19 +40,19 @@ public class AddFileToSoundPackCommandHandler : IRequestHandler<AddFileToSoundPa
         if (user == null)
         {
             _logger.LogWarning("User with {OwnerId} not found", request.UserId);
-            throw new DomainException("User not found");
+            throw new NotFoundException("User not found");
         }
 
         if (soundPack.OwnerUserId != user.Id)
         {
             _logger.LogWarning("User {UserId} is not owner of SoundPack {SoundPackId}", request.UserId, request.SoundPackId);
-            throw new DomainException("User is not the soundpack's Owner");
+            throw new NotFoundException("User is not the soundpack's Owner");
         }
 
         if (!user.HasAvailableStorage(request.FileSize))
         {
-            _logger.LogWarning("User dont have storage");
-            throw new DomainException("User dont have storage");
+            _logger.LogWarning("Not enough storage. Delete some files or upgrade your plan.");
+            throw new DomainException("Not enough storage. Delete some files or upgrade your plan.");
         }
         
         var blobName = $"{request.UserId}/{Guid.NewGuid()}_{request.FileName}";
@@ -63,7 +63,7 @@ public class AddFileToSoundPackCommandHandler : IRequestHandler<AddFileToSoundPa
         if (url == null)
         {
             _logger.LogWarning("Url doesnt exist");
-            throw new DomainException("Url doesnt exist");
+            throw new InvalidOperationException("Url doesnt exist");
         }
 
         var soundPackFile = SoundPackFile.Create(soundPack.Id, request.FileName, request.SoundCategory, url,

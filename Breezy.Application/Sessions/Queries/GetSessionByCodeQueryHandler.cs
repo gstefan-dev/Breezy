@@ -28,7 +28,7 @@ public class GetSessionByCodeQueryHandler : IRequestHandler<GetSessionByCodeQuer
         if (session == null)
         {
             _logger.LogWarning("Session with {SessionCode} code not found",sessionCode);
-            throw new DomainException("Session not found");
+            throw new NotFoundException("Session not found");
         }
 
         return new SessionResponse(session.Id, sessionCode.Value, session.Name, session.IsActive, session.OwnerUserId,

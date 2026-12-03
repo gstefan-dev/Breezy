@@ -30,7 +30,7 @@ public class RemoveFileFromSoundPackCommandHandler : IRequestHandler<RemoveFileF
         if (soundPack ==  null)
         {
             _logger.LogWarning("SoundPack {SoundPackId} not found", request.SoundPackId);
-            throw new DomainException("SoundPack dont exist");
+            throw new NotFoundException("SoundPack dont exist");
         }
 
         var user = await _userRepository.GetUserByIdAsync(request.UserId);
@@ -38,20 +38,20 @@ public class RemoveFileFromSoundPackCommandHandler : IRequestHandler<RemoveFileF
         if (user == null)
         {
             _logger.LogWarning("User with {OwnerId} not found", request.UserId);
-            throw new DomainException("User not found");
+            throw new NotFoundException("User not found");
         }
 
         if (soundPack.OwnerUserId != request.UserId)
         {
             _logger.LogWarning("User {UserId} is not owner of SoundPack {SoundPackId}", request.UserId, request.SoundPackId);
-            throw new DomainException("User is not the soundpack's Owner");
+            throw new NotFoundException("User is not the soundpack's Owner");
         }
 
         var file = soundPack.Files.FirstOrDefault(f => f.Id == request.FileId);
         if (file == null)
         {
             _logger.LogWarning("File {FileId} not found in SoundPack", request.FileId);
-            throw new DomainException("File not found");
+            throw new NotFoundException("File not found");
         }
         
         soundPack.RemoveFile(request.FileId);

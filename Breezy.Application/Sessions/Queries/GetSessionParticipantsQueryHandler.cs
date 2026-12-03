@@ -22,7 +22,7 @@ public class GetSessionParticipantsQueryHandler : IRequestHandler<GetSessionPart
         var session = await _sessionRepository.GetByCodeAsync(code);
 
         if (session == null)
-            throw new DomainException("Session not found");
+            throw new NotFoundException("Session not found");
 
         return session.Participants.Select(p =>
             new ParticipantResponse(p.Id, p.SessionId, p.UserId, p.UserName, p.JoinedAt,

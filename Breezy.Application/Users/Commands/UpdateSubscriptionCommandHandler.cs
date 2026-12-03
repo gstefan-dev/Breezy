@@ -26,7 +26,7 @@ public class UpdateSubscriptionCommandHandler : IRequestHandler<UpdateSubscripti
         if (user == null)
         {
             _logger.LogWarning("User {UserId} not found", request.UserId);
-            throw new DomainException("User doesnt exist");
+            throw new NotFoundException("User doesnt exist");
         }
 
         user.UpdateSubscription(request.NewPlan);
