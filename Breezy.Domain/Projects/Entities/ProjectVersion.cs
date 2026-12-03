@@ -13,6 +13,7 @@ public class ProjectVersion : Entity
     
     private VersionChangelog _changelog;
     public VersionChangelog Changelog => _changelog;
+    public long FileSize { get; private set; }
 
     private ProjectVersion() { }
 
@@ -20,7 +21,8 @@ public class ProjectVersion : Entity
         Guid projectId,
         int versionNumber,
         ProjectHash hash,
-        string blobUrl) : base(Guid.NewGuid())
+        string blobUrl,
+        long fileSize) : base(Guid.NewGuid())
     {
         if (projectId == Guid.Empty)
             throw new DomainException("ProjectId cannot be empty");
@@ -33,6 +35,16 @@ public class ProjectVersion : Entity
 
         if (hash == null)
             throw new DomainException("Hash cannot be null");
+        
+        if (fileSize <= 0)
+            throw new DomainException("FileSize must be positive");
+
+        ProjectId = projectId;
+        VersionNumber = versionNumber;
+        Hash = hash;
+        BlobUrl = blobUrl.Trim();
+        FileSize = fileSize;
+        UploadedAt = DateTime.UtcNow;
 
         ProjectId = projectId;
         VersionNumber = versionNumber;

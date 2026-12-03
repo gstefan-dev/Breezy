@@ -71,7 +71,7 @@ public class CreateProjectVersionCommandHandler : IRequestHandler<CreateProjectV
             throw new DomainException("Failed to get file URL");
         }
 
-        project.CreateNewVersionIfChanged(new ProjectHash(request.NewHash), url);
+        project.CreateNewVersionIfChanged(new ProjectHash(request.NewHash), url, request.FileSize);
         var version = project.GetLatestVersion();
         await _projectRepository.AddVersionAsync(version);
 

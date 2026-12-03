@@ -66,6 +66,9 @@ namespace Breezy.Infrastructure.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<long>("FileSize")
+                        .HasColumnType("bigint");
+
                     b.Property<Guid>("ProjectId")
                         .HasColumnType("uuid");
 

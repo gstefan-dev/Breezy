@@ -22,7 +22,8 @@ public class DawProject : Entity
         string? localPath,
         ProjectHash initialHash,
         int currentVersionNumber,
-        string blobUrl) : base(Guid.NewGuid())
+        string blobUrl,
+        long fileSize) : base(Guid.NewGuid())
     {
         if (ownerUserId == Guid.Empty)
             throw new DomainException("OwnerUserId cannot be empty");
@@ -39,7 +40,7 @@ public class DawProject : Entity
         if (string.IsNullOrWhiteSpace(blobUrl))
             throw new DomainException("BlobUrl cannot be empty");
 
-        var initialVersion = new ProjectVersion(Id, 1, initialHash, blobUrl);
+        var initialVersion = new ProjectVersion(Id, 1, initialHash, blobUrl, fileSize);
         _versions.Add(initialVersion);
         OwnerUserId = ownerUserId;    
         ProjectName = projectName;    
@@ -49,7 +50,7 @@ public class DawProject : Entity
 
     }
 
-    public void CreateNewVersionIfChanged(ProjectHash newHash, string blobUrl)
+    public void CreateNewVersionIfChanged(ProjectHash newHash, string blobUrl, long fileSize)
     {
         if (newHash == null)
             throw new DomainException("NewHash cannot be null");
@@ -61,7 +62,7 @@ public class DawProject : Entity
             throw new DomainException("BlobUrl cannot be empty");
 
         CurrentVersionNumber++;
-        _versions.Add(new ProjectVersion(Id, CurrentVersionNumber, newHash, blobUrl));
+        _versions.Add(new ProjectVersion(Id, CurrentVersionNumber, newHash, blobUrl, fileSize));
         CurrentHash = newHash;
         UpdatedAt = DateTime.UtcNow;
     }
@@ -71,9 +72,10 @@ public class DawProject : Entity
         string projectName,
         string? localPath,
         ProjectHash initialHash,
-        string blobUrl)
+        string blobUrl,
+        long fileSize)
     {
-        return new DawProject(ownerUserId, projectName, localPath, initialHash, 1, blobUrl);
+        return new DawProject(ownerUserId, projectName, localPath, initialHash, 1, blobUrl, fileSize);
     }
 
     public ProjectVersion GetVersion(int versionNumber)

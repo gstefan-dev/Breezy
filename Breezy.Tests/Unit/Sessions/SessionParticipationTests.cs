@@ -1,6 +1,10 @@
+using Breezy.Domain.Projects.Entities;
+using Breezy.Domain.Projects.ValueObjects;
 using Breezy.Domain.Sessions.Entities;
 using Breezy.Domain.Sessions.Exceptions;
 using Breezy.Domain.Sessions.ValueObjects;
+using Breezy.Domain.Shared;
+using FluentAssertions;
 
 namespace Breezy.Tests.Domain.Sessions;
 
@@ -104,5 +108,13 @@ public class SessionParticipationTests
         session.Leave(_userId);
 
         Assert.Equal(1, session.GetParticipantCount());
+    }
+    
+    [Fact]
+    public void Create_WithZeroFileSize_ThrowsDomainException()
+    {
+        var act = () => DawProject.Create(Guid.NewGuid(), "Test", null, new ProjectHash("abc123"), "blob://x", 0);
+
+        act.Should().Throw<DomainException>();
     }
 }

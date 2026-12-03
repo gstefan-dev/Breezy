@@ -14,6 +14,7 @@ public class ProjectVersionConfiguration : IEntityTypeConfiguration<ProjectVersi
         builder.Property(x => x.VersionNumber).IsRequired();
         builder.Property(x => x.BlobUrl).IsRequired();
         builder.Property(x => x.UploadedAt).IsRequired();
+        builder.Property(v => v.FileSize).IsRequired();
         
         builder.OwnsOne(x => x.Hash, hash =>
         {

@@ -53,7 +53,7 @@ public class CreateProjectCommandHandler : IRequestHandler<CreateProjectCommand,
         
         var projectHash = new ProjectHash(request.Hash);
         
-        var project = DawProject.Create(request.OwnerId, request.ProjectName, request.LocalPath, projectHash, url);
+        var project = DawProject.Create(request.OwnerId, request.ProjectName, request.LocalPath, projectHash, url, request.FileSize);
         await _projectRepository.AddAsync(project);
         
         user.UseStorage(request.FileSize);
