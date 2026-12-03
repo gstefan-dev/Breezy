@@ -198,7 +198,7 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 20px;
+    padding: 0 max(var(--space-8), calc((100% - 1200px) / 2 + var(--space-8)));
     border-bottom: 1px solid var(--line);
     background: var(--panel);
     flex-shrink: 0;
