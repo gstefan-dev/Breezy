@@ -19,8 +19,8 @@ function CoverArt({ name, size = 48 }: CoverArtProps) {
     const random = seededRandom(hash);
 
     const main = COLORS[hash % COLORS.length];
-    const second = COLORS[(hash % COLORS.length + 1 + (hash >> 4) % 4) % COLORS.length];
-    const pattern = (hash >> 8) % 3;
+    const second = COLORS[(hash % COLORS.length + 1 + (hash >>> 4) % 4) % COLORS.length];
+    const pattern = (hash >>> 8) % 3;
     const small = size < 40; // tiny covers get fewer details
 
     return (

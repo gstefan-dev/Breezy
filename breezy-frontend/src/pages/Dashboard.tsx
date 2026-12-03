@@ -1,101 +1,139 @@
-import { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
-import { API_BASE_URL } from "../config/api";
+import { ArrowRight, MusicNotes, Plus } from "@phosphor-icons/react";
 import PageHeader from "../components/layout/PageHeader";
-
-interface SoundPack {
-    id: string;
-    soundPackName: string;
-    genre: string;
-    packCategory: string;
-    createdAt: string;
-}
+import Panel from "../components/ui/Panel";
+import Badge from "../components/ui/Badge";
+import CoverArt from "../components/ui/CoverArt";
+import EmptyState from "../components/ui/EmptyState";
+import { mockDashboard } from "../mocks/dashboard";
+import { formatBytes, timeAgo, weekdayShort } from "../utils/format";
 
 function Dashboard() {
-    const { token } = useAuth();
-    const [soundPacks, setSoundPacks] = useState<SoundPack[]>([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState("");
+    const data = mockDashboard; // step 4: load from GET /api/dashboard
+    const { continueProject, counts, storage, week, openSessions, recentPacks } = data;
 
-    useEffect(() => {
-        async function fetchSoundPacks() {
-            try {
-                const response = await fetch(`${API_BASE_URL}/api/soundpacks/user`, {
-                    headers: { Authorization: `Bearer ${token}` },
-                });
-
-                if (!response.ok) {
-                    throw new Error("Failed to load sound packs");
-                }
-
-                setSoundPacks(await response.json());
-            } catch (err) {
-                console.error(err);
-                setError("Could not load your sound packs.");
-            } finally {
-                setLoading(false);
-            }
-        }
-
-        fetchSoundPacks();
-    }, [token]);
+    const weekMax = Math.max(1, ...week.map((d) => d.versions + d.samples));
+    const pct = (bytes: number) => `${(bytes / storage.limitBytes) * 100}%`;
 
     return (
         <>
             <PageHeader title="Dashboard" />
 
             <div className="content">
-                <div className="grid-3">
-                    <div className="stat-mini">
-                        <div className="label">Sound packs</div>
-                        <div className="value">{soundPacks.length}</div>
-                    </div>
-                    <div className="stat-mini">
-                        <div className="label">Projects</div>
-                        <div className="value">—</div>
-                    </div>
-                    <div className="stat-mini">
-                        <div className="label">Sessions</div>
-                        <div className="value">—</div>
-                    </div>
+                {/* Row 1: continue + storage */}
+                <div className="dash-top">
+                    <Panel>
+                        {continueProject ? (
+                            <div className="continue">
+                                <CoverArt name={continueProject.name} size={96} />
+                                <div className="continue-info">
+                                    <div className="continue-label">Continue where you left off</div>
+                                    <h2 className="continue-name">{continueProject.name}</h2>
+                                    <div className="continue-meta">
+                                        v{continueProject.latestVersion.number} · saved {timeAgo(continueProject.latestVersion.createdAt)} · {continueProject.versionCount} versions
+                                    </div>
+                                    {continueProject.latestVersion.changelog && (
+                                        <p className="continue-changelog">“{continueProject.latestVersion.changelog}”</p>
+                                    )}
+                                    <NavLink to={`/projects/${continueProject.id}`} className="btn btn-primary">
+                                        Open project <ArrowRight size={16} weight="bold" />
+                                    </NavLink>
+                                </div>
+                            </div>
+                        ) : (
+                            <EmptyState
+                                icon={<MusicNotes size={40} weight="duotone" />}
+                                title="Start your first project"
+                                description="Add a DAW project and Rhyon will keep every version of it."
+                                action={
+                                    <NavLink to="/projects" className="btn btn-primary">
+                                        <Plus size={16} weight="bold" /> New project
+                                    </NavLink>
+                                }
+                            />
+                        )}
+                    </Panel>
+
+                    <Panel title="Storage">
+                        <div className="storage-total">
+                            <span className="display">{formatBytes(storage.usedBytes)}</span>
+                            <span className="muted"> of {formatBytes(storage.limitBytes)}</span>
+                        </div>
+                        <div className="storage-bar" role="img"
+                             aria-label={`${formatBytes(storage.usedBytes)} used of ${formatBytes(storage.limitBytes)}`}>
+                            <span style={{ width: pct(storage.projectsBytes), background: "var(--blue)" }} />
+                            <span style={{ width: pct(storage.packsBytes), background: "var(--violet)" }} />
+                            <span style={{ width: pct(storage.sessionsBytes), background: "var(--teal)" }} />
+                        </div>
+                        <ul className="legend">
+                            <li><i style={{ background: "var(--blue)" }} /> Projects <b>{formatBytes(storage.projectsBytes)}</b></li>
+                            <li><i style={{ background: "var(--violet)" }} /> Sound packs <b>{formatBytes(storage.packsBytes)}</b></li>
+                            <li><i style={{ background: "var(--teal)" }} /> Session samples <b>{formatBytes(storage.sessionsBytes)}</b></li>
+                        </ul>
+                    </Panel>
                 </div>
 
-                <div className="section-title">Sound packs</div>
-                {loading && <p style={{ color: "var(--muted)" }}>Loading...</p>}
-                {error && <p style={{ color: "var(--danger)" }}>{error}</p>}
-                {!loading && !error && soundPacks.length === 0 && (
-                    <p style={{ color: "var(--muted)" }}>No sound packs yet.</p>
-                )}
+                {/* Row 2: counts */}
+                <div className="grid-3">
+                    <div className="stat-mini"><div className="label">Projects</div><div className="value">{counts.projects}</div></div>
+                    <div className="stat-mini"><div className="label">Versions this week</div><div className="value">{counts.versionsThisWeek}</div></div>
+                    <div className="stat-mini"><div className="label">Open sessions</div><div className="value">{counts.openSessions}</div></div>
+                </div>
 
-                {soundPacks.length > 0 && (
-                    <div className="table-wrap">
-                        <table className="table">
-                            <thead>
-                            <tr>
-                                <th>Name</th>
-                                <th>Genre</th>
-                                <th>Category</th>
-                                <th>Created</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            {soundPacks.map((pack) => (
-                                <tr key={pack.id}>
-                                    <td>
-                                        <NavLink to={`/soundpacks/${pack.id}`} style={{ fontWeight: 500 }}>
-                                            {pack.soundPackName}
-                                        </NavLink>
-                                    </td>
-                                    <td>{pack.genre || "—"}</td>
-                                    <td>{pack.packCategory}</td>
-                                    <td>{new Date(pack.createdAt).toLocaleDateString()}</td>
-                                </tr>
-                            ))}
-                            </tbody>
-                        </table>
+                {/* Row 3: your week */}
+                <Panel title="Your week">
+                    <div className="week">
+                        {week.map((day) => (
+                            <div key={day.date} className="week-day">
+                                <div className="week-bars"
+                                     title={`${day.versions} versions, ${day.samples} samples`}>
+                                    <span style={{ height: `${(day.samples / weekMax) * 100}%`, background: "var(--teal)" }} />
+                                    <span style={{ height: `${(day.versions / weekMax) * 100}%`, background: "var(--blue)" }} />
+                                </div>
+                                <div className="week-label">{weekdayShort(day.date)}</div>
+                            </div>
+                        ))}
                     </div>
-                )}
+                    <ul className="legend legend-row">
+                        <li><i style={{ background: "var(--blue)" }} /> Versions saved</li>
+                        <li><i style={{ background: "var(--teal)" }} /> Samples sent</li>
+                    </ul>
+                </Panel>
+
+                {/* Row 4: sessions + packs */}
+                <div className="dash-bottom">
+                    <Panel title="Open sessions" flush
+                           actions={<NavLink to="/sessions" className="panel-link">All sessions</NavLink>}>
+                        {openSessions.length === 0 ? (
+                            <p className="panel-empty">No open sessions.</p>
+                        ) : (
+                            openSessions.map((s) => (
+                                <NavLink key={s.code} to={`/sessions/${s.code}`} className="list-row">
+                                    <CoverArt name={s.name} size={36} />
+                                    <div className="list-row-main">
+                                        <div className="list-row-title">{s.name}</div>
+                                        <div className="list-row-meta">{s.producerCount} producers</div>
+                                    </div>
+                                    {s.newSamples > 0 && <Badge tone="teal">{s.newSamples} new</Badge>}
+                                    <Badge tone={s.isOwner ? "blue" : "neutral"}>{s.isOwner ? "Owner" : "Participant"}</Badge>
+                                </NavLink>
+                            ))
+                        )}
+                    </Panel>
+
+                    <Panel title="Recent sound packs"
+                           actions={<NavLink to="/soundpacks" className="panel-link">All packs</NavLink>}>
+                        <div className="pack-grid">
+                            {recentPacks.map((p) => (
+                                <NavLink key={p.id} to={`/soundpacks/${p.id}`} className="pack-card">
+                                    <CoverArt name={p.name} size={64} />
+                                    <div className="list-row-title">{p.name}</div>
+                                    <div className="list-row-meta">{p.fileCount} sounds</div>
+                                </NavLink>
+                            ))}
+                        </div>
+                    </Panel>
+                </div>
             </div>
         </>
     );
