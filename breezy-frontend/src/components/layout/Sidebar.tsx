@@ -16,32 +16,41 @@ function Sidebar() {
     }
 
     return (
-        <div className="sidebar">
-            <div className="logo display">Rhyon</div>
+        <aside className="sidebar">
+            <div className="logo display">
+                <span className="logo-full">Rhyon</span>
+                <span className="logo-short">R</span>
+            </div>
 
-            <NavLink to="/dashboard" className="nav-item">
-                <SquaresFour size={18} weight="duotone" /> Dashboard
-            </NavLink>
-            <NavLink to="/projects" className="nav-item">
-                <MusicNotes size={18} weight="duotone" /> Projects
-            </NavLink>
-            <NavLink to="/soundpacks" className="nav-item">
-                <Package size={18} weight="duotone" /> Sound Packs
-            </NavLink>
-            <NavLink to="/sessions" className="nav-item">
-                <Users size={18} weight="duotone" /> Sessions
-            </NavLink>
+            <nav className="nav">
+                <NavLink to="/dashboard" className="nav-item" title="Dashboard">
+                    <SquaresFour size={20} weight="duotone" />
+                    <span className="nav-label">Dashboard</span>
+                </NavLink>
+                <NavLink to="/projects" className="nav-item" title="Projects">
+                    <MusicNotes size={20} weight="duotone" />
+                    <span className="nav-label">Projects</span>
+                </NavLink>
+                <NavLink to="/soundpacks" className="nav-item" title="Sound packs">
+                    <Package size={20} weight="duotone" />
+                    <span className="nav-label">Sound packs</span>
+                </NavLink>
+                <NavLink to="/sessions" className="nav-item" title="Sessions">
+                    <Users size={20} weight="duotone" />
+                    <span className="nav-label">Sessions</span>
+                </NavLink>
+            </nav>
 
             <div className="user-section">
                 <div className="avatar">{initials}</div>
-                <div>
+                <div className="user-info">
                     <div className="user-name">{email}</div>
-                    <div className="user-plan" onClick={handleLogout} style={{ cursor: "pointer" }}>
-                        Logout
-                    </div>
+                    <button type="button" className="logout-btn" onClick={handleLogout}>
+                        Log out
+                    </button>
                 </div>
             </div>
-        </div>
+        </aside>
     );
 }
 

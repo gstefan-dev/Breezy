@@ -46,55 +46,91 @@ button[type="submit"]:hover { background: color-mix(in srgb, var(--accent) 85%, 
 button:disabled { opacity: 0.5; cursor: not-allowed; }
 
 /* App shell */
-.app { display: flex; min-height: 100vh; background: var(--bg); }
+.app {
+    display: flex;
+    height: 100vh;            /* exact cât fereastra */
+    overflow: hidden;         /* fereastra nu face scroll */
+    background: var(--bg);
+}
 .sidebar {
-    width: 200px;
-    background: var(--panel);
-    border-right: 1px solid var(--line);
+    width: 220px;
+    flex-shrink: 0;
     display: flex;
     flex-direction: column;
-    padding: 0;
-    flex-shrink: 0;
+    background: var(--panel);
+    border-right: 1px solid var(--line);
+    overflow-y: auto;
 }
 .logo {
-    padding: 0 14px;
-    height: 53px;
+    height: 56px;
     display: flex;
     align-items: center;
-    font-size: 18px;
+    padding: 0 var(--space-4);
+    font-size: 20px;
     border-bottom: 1px solid var(--line);
 }
+.logo-short { display: none; }
+.nav { display: flex; flex-direction: column; gap: 2px; padding: var(--space-3) var(--space-2); }
 .nav-item {
-    display: flex; align-items: center; gap: 8px;
-    padding: 8px 10px; margin: 0 6px 2px;
+    display: flex; align-items: center; gap: var(--space-3);
+    padding: 9px var(--space-3);
     border-radius: var(--radius-sm);
-    font-size: 13px; color: var(--text-2);
-    text-decoration: none; cursor: pointer;
+    font-size: 14px; color: var(--text-2);
+    text-decoration: none;
 }
-.nav-item.active, .nav-item[aria-current="page"] {
-    background: var(--panel-2); color: var(--accent);
-}
+.nav-item:hover { background: var(--panel-2); color: var(--text); }
+.nav-item.active { background: var(--panel-2); color: var(--accent); }
+
 .user-section {
-    margin-top: auto; padding: 10px 14px;
+    margin-top: auto;
+    display: flex; align-items: center; gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
     border-top: 1px solid var(--line);
-    display: flex; align-items: center; gap: 8px;
 }
+.user-info { min-width: 0; }
+.user-name { font-size: 12px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.logout-btn {
+    padding: 0; border: none; background: none;
+    font-size: 11px; color: var(--muted); cursor: pointer;
+}
+.logout-btn:hover { background: none; color: var(--text); }
 .avatar {
     width: 30px; height: 30px; border-radius: 50%;
     background: var(--info-bg); color: var(--info);
     display: flex; align-items: center; justify-content: center;
     font-size: 11px; font-weight: 600; flex-shrink: 0;
 }
-.user-name { font-size: 12px; font-weight: 500; }
-.user-plan { font-size: 10px; color: var(--muted); }
 
-.main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
-.topbar {
-    padding: 14px 20px; border-bottom: 1px solid var(--line);
-    background: var(--panel);
+.main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;         /* doar conținutul face scroll */
 }
-.page-title { font-size: 16px; font-weight: 600; }
-.content { flex: 1; padding: 20px; max-width: 900px; }
+.content {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;           /* centrat pe ecrane mari */
+    padding: var(--space-6) var(--space-8);
+}
+
+/* Fereastră îngustă: sidebar doar cu iconițe */
+@media (max-width: 900px) {
+    .sidebar { width: 64px; }
+    .logo { justify-content: center; padding: 0; }
+    .logo-full, .nav-label, .user-info { display: none; }
+    .logo-short { display: inline; }
+    .nav-item { justify-content: center; padding: 10px 0; }
+    .user-section { justify-content: center; padding: var(--space-3) 0; }
+    .content { padding: var(--space-4); }
+}
+
+/* Focus vizibil pentru tastatură, pe tot */
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
 
 /* Shared components */
 .badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 500; }
