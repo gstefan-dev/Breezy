@@ -2,6 +2,7 @@ using Azure.Storage.Blobs;
 using Breezy.Application.Interfaces;
 using Breezy.Infrastructure.Dashboard;
 using Breezy.Infrastructure.Persistence;
+using Breezy.Infrastructure.Persistence.ReadServices;
 using Breezy.Infrastructure.Persistence.Repositories;
 using Breezy.Infrastructure.Services;
 using Microsoft.EntityFrameworkCore;
@@ -24,6 +25,7 @@ public static class DependencyInjection
         services.AddScoped<ISoundPackRepository, SoundPackRepository>();
         services.AddScoped<IProjectRepository, ProjectRepository>();
         services.AddScoped<IDashboardReadService, DashboardReadService>();
+        services.AddScoped<IActivityReadService, ActivityReadService>();
         
         services.AddSingleton(new BlobServiceClient(
             configuration["AzureBlobStorage:ConnectionString"]));

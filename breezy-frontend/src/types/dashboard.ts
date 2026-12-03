@@ -52,3 +52,10 @@ export interface RecentPack {
     fileCount: number;
     createdAt: string;
 }
+
+export interface ActivityDay {
+    date: string;
+    versions: number;
+    samples: number;
+    packFiles: number;
+}

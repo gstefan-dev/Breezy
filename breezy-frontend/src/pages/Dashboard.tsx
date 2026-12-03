@@ -5,14 +5,50 @@ import Panel from "../components/ui/Panel";
 import Badge from "../components/ui/Badge";
 import CoverArt from "../components/ui/CoverArt";
 import EmptyState from "../components/ui/EmptyState";
-import { mockDashboard } from "../mocks/dashboard";
-import { formatBytes, timeAgo, weekdayShort } from "../utils/format";
+import { formatBytes, timeAgo } from "../utils/format";
+import { useEffect, useState } from "react";
+import { useAuth } from "../context/AuthContext";
+import { API_BASE_URL } from "../config/api";
+import { DashboardData } from "../types/dashboard";
+import StudioActivity from "../components/dashboard/StudioActivity";
 
 function Dashboard() {
-    const data = mockDashboard; // step 4: load from GET /api/dashboard
-    const { continueProject, counts, storage, week, openSessions, recentPacks } = data;
+    const { token } = useAuth();
+    const [data, setData] = useState<DashboardData | null>(null);
+    const [error, setError] = useState("");
 
-    const weekMax = Math.max(1, ...week.map((d) => d.versions + d.samples));
+    useEffect(() => {
+        async function load() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/dashboard`, {
+                    headers: { Authorization: `Bearer ${token}` },
+                });
+                if (!response.ok) throw new Error("Failed to load dashboard");
+                setData(await response.json());
+            } catch (err) {
+                console.error(err);
+                setError("Couldn't load your dashboard. Check that the server is running and try again.");
+            }
+        }
+        load();
+    }, [token]);
+
+    if (error) return (
+        <>
+            <PageHeader title="Dashboard" />
+            <div className="content"><p style={{ color: "var(--danger)" }}>{error}</p></div>
+        </>
+    );
+
+    if (!data) return (
+        <>
+            <PageHeader title="Dashboard" />
+            <div className="content"><p style={{ color: "var(--muted)" }}>Loading...</p></div>
+        </>
+    );
+
+    const { continueProject, counts, storage, openSessions, recentPacks } = data;
+
     const pct = (bytes: number) => `${(bytes / storage.limitBytes) * 100}%`;
 
     return (
@@ -80,25 +116,7 @@ function Dashboard() {
                     <div className="stat-mini"><div className="label">Open sessions</div><div className="value">{counts.openSessions}</div></div>
                 </div>
 
-                {/* Row 3: your week */}
-                <Panel title="Your week">
-                    <div className="week">
-                        {week.map((day) => (
-                            <div key={day.date} className="week-day">
-                                <div className="week-bars"
-                                     title={`${day.versions} versions, ${day.samples} samples`}>
-                                    <span style={{ height: `${(day.samples / weekMax) * 100}%`, background: "var(--teal)" }} />
-                                    <span style={{ height: `${(day.versions / weekMax) * 100}%`, background: "var(--blue)" }} />
-                                </div>
-                                <div className="week-label">{weekdayShort(day.date)}</div>
-                            </div>
-                        ))}
-                    </div>
-                    <ul className="legend legend-row">
-                        <li><i style={{ background: "var(--blue)" }} /> Versions saved</li>
-                        <li><i style={{ background: "var(--teal)" }} /> Samples sent</li>
-                    </ul>
-                </Panel>
+                <StudioActivity />
 
                 {/* Row 4: sessions + packs */}
                 <div className="dash-bottom">
