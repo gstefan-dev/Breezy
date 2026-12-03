@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { API_BASE_URL } from "../config/api";
 import PageHeader from "../components/layout/PageHeader";
+import { UserPlus, UserMinus, Lock, LockOpen, SignOut, MusicNote, UploadSimple, X } from "@phosphor-icons/react";
 import { getAudioDuration } from "../utils/files";
 
 interface Session {
@@ -180,9 +181,9 @@ function SessionDetail() {
         }
     }
 
-    if (loading) return <div className="content"><p style={{ color: "var(--text-muted)" }}>Loading...</p></div>;
-    if (error) return <div className="content"><p style={{ color: "var(--text-danger)" }}>{error}</p></div>;
-    if (!session) return <div className="content"><p style={{ color: "var(--text-muted)" }}>Session not found.</p></div>;
+    if (loading) return <div className="content"><p style={{ color: "var(--muted)" }}>Loading...</p></div>;
+    if (error) return <div className="content"><p style={{ color: "var(--danger)" }}>{error}</p></div>;
+    if (!session) return <div className="content"><p style={{ color: "var(--muted)" }}>Session not found.</p></div>;
 
     const isOwner = session.hostId === userId;
     const me = participants.find((p) => p.userId === userId);
@@ -198,14 +199,14 @@ function SessionDetail() {
                 backLabel="Sessions"
                 badge={
                     <span className={session.isActive ? "badge badge-green" : "badge badge-red"}>
-            {session.isActive ? "Open" : "Closed"}
-          </span>
+                        {session.isActive ? "Open" : "Closed"}
+                    </span>
                 }
                 actions={
                     <>
                         {isMember && (
                             <button type="button" className="btn" onClick={() => navigator.clipboard.writeText(session.code)}>
-                                <i className="ti ti-user-plus" /> Invite
+                                <UserPlus size={16} weight="bold" /> Invite
                             </button>
                         )}
 
@@ -215,14 +216,14 @@ function SessionDetail() {
                                 className={session.isActive ? "btn btn-danger" : "btn"}
                                 onClick={handleToggleSession}
                             >
-                                <i className={session.isActive ? "ti ti-lock" : "ti ti-lock-open"} />
+                                {session.isActive ? <Lock size={16} weight="bold" /> : <LockOpen size={16} weight="bold" />}
                                 {session.isActive ? "Close session" : "Reopen session"}
                             </button>
                         )}
 
                         {!isOwner && isMember && !confirmLeave && (
                             <button type="button" className="btn" onClick={() => setConfirmLeave(true)}>
-                                <i className="ti ti-logout" /> Leave session
+                                <SignOut size={16} weight="bold" /> Leave session
                             </button>
                         )}
 
@@ -230,7 +231,7 @@ function SessionDetail() {
                             <>
                                 <button type="button" className="btn" onClick={() => setConfirmLeave(false)}>Cancel</button>
                                 <button type="button" className="btn btn-danger" onClick={handleLeave}>
-                                    <i className="ti ti-logout" /> Confirm leave
+                                    <SignOut size={16} weight="bold" /> Confirm leave
                                 </button>
                             </>
                         )}
@@ -239,11 +240,11 @@ function SessionDetail() {
             />
 
             <div className="content">
-                {actionError && <p style={{ color: "var(--text-danger)", fontSize: 13, marginBottom: 10 }}>{actionError}</p>}
+                {actionError && <p style={{ color: "var(--danger)", fontSize: 13, marginBottom: 10 }}>{actionError}</p>}
 
                 {me && !isMember && (
-                    <div className="card" style={{ background: "var(--bg-danger)", borderColor: "transparent" }}>
-                        <p style={{ color: "var(--text-danger)", fontSize: 13 }}>
+                    <div className="card" style={{ background: "var(--danger-bg)", borderColor: "transparent" }}>
+                        <p style={{ color: "var(--danger)", fontSize: 13 }}>
                             {me.exitReason === "RemovedByOwner"
                                 ? "You were removed from this session by the owner."
                                 : "You left this session. You can rejoin with the code while it is open."}
@@ -255,8 +256,8 @@ function SessionDetail() {
                 <div className="code-box">
                     <div className="session-code">{session.code}</div>
                     <span className="badge badge-blue">
-            {session.visibility === 1 ? "Collaborative" : "Curated"}
-          </span>
+                        {session.visibility === 1 ? "Collaborative" : "Curated"}
+                    </span>
                 </div>
 
                 <div className="grid-2">
@@ -276,7 +277,7 @@ function SessionDetail() {
 
                                         {canRemove && confirmRemoveId !== p.userId && (
                                             <button type="button" className="btn" onClick={() => setConfirmRemoveId(p.userId)}>
-                                                <i className="ti ti-user-minus" />
+                                                <UserMinus size={16} />
                                             </button>
                                         )}
 
@@ -301,10 +302,10 @@ function SessionDetail() {
                                         <div key={p.id} className="participant" style={{ opacity: 0.7 }}>
                                             <div className="avatar">{p.userName[0]?.toUpperCase()}</div>
                                             <div style={{ fontSize: 13, flex: 1 }}>{p.userName}</div>
-                                            <span style={{ fontSize: 11, color: "var(--text-muted)" }}>
-                        {p.exitReason === "RemovedByOwner" ? "Removed by owner" : "Left"} on{" "}
+                                            <span style={{ fontSize: 11, color: "var(--muted)" }}>
+                                                {p.exitReason === "RemovedByOwner" ? "Removed by owner" : "Left"} on{" "}
                                                 {new Date(p.leftAt!).toLocaleDateString()}
-                      </span>
+                                            </span>
                                         </div>
                                     ))}
                                 </div>
@@ -316,13 +317,13 @@ function SessionDetail() {
                         <div className="section-title">Submissions ({submissions.length})</div>
                         <div className="card">
                             {submissions.length === 0 && (
-                                <p style={{ color: "var(--text-muted)", fontSize: 13 }}>
+                                <p style={{ color: "var(--muted)", fontSize: 13 }}>
                                     {isMember ? "No submissions yet." : "Submissions are visible only to active participants."}
                                 </p>
                             )}
                             {submissions.map((s) => (
                                 <div key={s.id} className="audio-file">
-                                    <div className="play-btn"><i className="ti ti-music" style={{ fontSize: 13 }} /></div>
+                                    <div className="play-btn"><MusicNote size={14} weight="fill" /></div>
                                     <div className="audio-info">
                                         <div className="audio-name">{s.fileName}</div>
                                         <div className="audio-meta">{new Date(s.createdAt).toLocaleDateString()}</div>
@@ -344,20 +345,20 @@ function SessionDetail() {
                                 onDragLeave={() => setDragging(false)}
                                 onDrop={handleDrop}
                             >
-                                <i className="ti ti-upload" style={{ fontSize: 24, color: "var(--text-muted)" }} />
-                                <div style={{ fontSize: 13, color: "var(--text-secondary)", marginTop: 8 }}>Drag a file here or</div>
+                                <UploadSimple size={24} weight="duotone" color="var(--muted)" />
+                                <div style={{ fontSize: 13, color: "var(--text-2)", marginTop: 8 }}>Drag a file here or</div>
                                 <button type="button" className="btn" style={{ marginTop: 10 }}>Choose file</button>
                             </div>
                         ) : (
                             <div className="card">
                                 <form onSubmit={handleSubmitSample}>
                                     <div className="audio-file">
-                                        <div className="play-btn"><i className="ti ti-music" style={{ fontSize: 13 }} /></div>
+                                        <div className="play-btn"><MusicNote size={14} weight="fill" /></div>
                                         <div className="audio-info">
                                             <div className="audio-name">{file.name}</div>
                                             <div className="audio-meta">{durationSeconds}s</div>
                                         </div>
-                                        <button type="button" className="btn" onClick={resetUpload}><i className="ti ti-x" /></button>
+                                        <button type="button" className="btn" onClick={resetUpload}><X size={16} weight="bold" /></button>
                                     </div>
 
                                     <div className="grid-4">
@@ -379,7 +380,7 @@ function SessionDetail() {
                                         </div>
                                     </div>
 
-                                    {submitError && <p style={{ color: "var(--text-danger)", fontSize: 13 }}>{submitError}</p>}
+                                    {submitError && <p style={{ color: "var(--danger)", fontSize: 13 }}>{submitError}</p>}
                                     <button type="submit" disabled={submitting} style={{ marginTop: 12 }}>
                                         {submitting ? "Submitting..." : "Submit sample"}
                                     </button>

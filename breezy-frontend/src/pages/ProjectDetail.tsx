@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { API_BASE_URL } from "../config/api";
 import PageHeader from "../components/layout/PageHeader";
+import { UploadSimple } from "@phosphor-icons/react";
 import { computeHash } from "../utils/files";
 
 interface Project {
@@ -126,9 +127,9 @@ function ProjectDetail() {
         }
     }
 
-    if (loading) return <div className="content"><p style={{ color: "var(--text-muted)" }}>Loading...</p></div>;
-    if (error) return <div className="content"><p style={{ color: "var(--text-danger)" }}>{error}</p></div>;
-    if (!project) return <div className="content"><p style={{ color: "var(--text-muted)" }}>Project not found.</p></div>;
+    if (loading) return <div className="content"><p style={{ color: "var(--muted)" }}>Loading...</p></div>;
+    if (error) return <div className="content"><p style={{ color: "var(--danger)" }}>{error}</p></div>;
+    if (!project) return <div className="content"><p style={{ color: "var(--muted)" }}>Project not found.</p></div>;
 
     return (
         <>
@@ -139,7 +140,7 @@ function ProjectDetail() {
                 badge={latest && <span className="badge badge-blue">v{latest.versionNumber}</span>}
                 actions={
                     <button type="button" className="btn btn-primary" onClick={() => setShowUpload(!showUpload)}>
-                        <i className="ti ti-upload" /> New version
+                        <UploadSimple size={16} weight="bold" /> New version
                     </button>
                 }
             />
@@ -154,12 +155,12 @@ function ProjectDetail() {
                             onDragLeave={() => setDragging(false)}
                             onDrop={handleDrop}
                         >
-                            <i className="ti ti-upload" style={{ fontSize: 24, color: "var(--text-muted)" }} />
-                            <div style={{ fontSize: 13, color: "var(--text-secondary)", marginTop: 8 }}>
+                            <UploadSimple size={24} weight="duotone" color="var(--muted)" />
+                            <div style={{ fontSize: 13, color: "var(--text-2)", marginTop: 8 }}>
                                 {uploading ? "Uploading..." : "Drag the updated project file here or click to choose"}
                             </div>
                         </div>
-                        {uploadError && <p style={{ color: "var(--text-danger)", fontSize: 13, marginTop: 6 }}>{uploadError}</p>}
+                        {uploadError && <p style={{ color: "var(--danger)", fontSize: 13, marginTop: 6 }}>{uploadError}</p>}
                     </div>
                 )}
 
@@ -183,7 +184,7 @@ function ProjectDetail() {
                 <div className="section-title">Version history</div>
                 <div className="table-wrap">
                     {sorted.length === 0 ? (
-                        <p style={{ color: "var(--text-muted)", fontSize: 13, padding: 16 }}>No versions yet.</p>
+                        <p style={{ color: "var(--muted)", fontSize: 13, padding: 16 }}>No versions yet.</p>
                     ) : (
                         <table className="table">
                             <thead>
@@ -198,7 +199,7 @@ function ProjectDetail() {
                                 <tr key={v.id}>
                                     <td>
                                         <span className={v === latest ? "badge badge-blue" : "badge badge-amber"}>v{v.versionNumber}</span>
-                                        {v === latest && <span style={{ fontSize: 11, color: "var(--text-muted)", marginLeft: 6 }}>current</span>}
+                                        {v === latest && <span style={{ fontSize: 11, color: "var(--muted)", marginLeft: 6 }}>current</span>}
                                     </td>
                                     <td>{v.description || "—"}</td>
                                     <td>{new Date(v.createdAt).toLocaleDateString()}</td>
@@ -214,15 +215,15 @@ function ProjectDetail() {
                         <div className="section-title">Add changelog to v{latest.versionNumber}</div>
                         <form onSubmit={handleSaveChangelog}>
                             <div>
-                <textarea
-                    rows={3}
-                    value={changelog}
-                    onChange={(e) => setChangelog(e.target.value)}
-                    placeholder="Describe the changes in this version..."
-                    required
-                />
+                                <textarea
+                                    rows={3}
+                                    value={changelog}
+                                    onChange={(e) => setChangelog(e.target.value)}
+                                    placeholder="Describe the changes in this version..."
+                                    required
+                                />
                             </div>
-                            {changelogError && <p style={{ color: "var(--text-danger)", fontSize: 13 }}>{changelogError}</p>}
+                            {changelogError && <p style={{ color: "var(--danger)", fontSize: 13 }}>{changelogError}</p>}
                             <button type="submit" className="btn">Save changelog</button>
                         </form>
                     </>

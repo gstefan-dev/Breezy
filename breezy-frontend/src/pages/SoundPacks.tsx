@@ -3,6 +3,7 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { API_BASE_URL } from "../config/api";
 import PageHeader from "../components/layout/PageHeader";
+import { Plus } from "@phosphor-icons/react";
 
 interface SoundPack {
     id: string;
@@ -92,7 +93,7 @@ function SoundPacks() {
                 title="Sound Packs"
                 actions={
                     <button type="button" className="btn btn-primary" onClick={() => setShowForm(!showForm)}>
-                        <i className="ti ti-plus" /> New sound pack
+                        <Plus size={16} weight="bold" /> New sound pack
                     </button>
                 }
             />
@@ -123,7 +124,7 @@ function SoundPacks() {
                                     <input id="packCategory" value={packCategory} onChange={(e) => setPackCategory(e.target.value)} />
                                 </div>
                             </div>
-                            {createError && <p style={{ color: "var(--text-danger)", fontSize: 13 }}>{createError}</p>}
+                            {createError && <p style={{ color: "var(--danger)", fontSize: 13 }}>{createError}</p>}
                             <button type="submit" disabled={creating} style={{ marginTop: 12 }}>
                                 {creating ? "Creating..." : "Create sound pack"}
                             </button>
@@ -131,10 +132,10 @@ function SoundPacks() {
                     </div>
                 )}
 
-                {loading && <p style={{ color: "var(--text-muted)" }}>Loading...</p>}
-                {error && <p style={{ color: "var(--text-danger)" }}>{error}</p>}
+                {loading && <p style={{ color: "var(--muted)" }}>Loading...</p>}
+                {error && <p style={{ color: "var(--danger)" }}>{error}</p>}
                 {!loading && !error && soundPacks.length === 0 && (
-                    <p style={{ color: "var(--text-muted)" }}>No sound packs yet. Create your first one.</p>
+                    <p style={{ color: "var(--muted)" }}>No sound packs yet. Create your first one.</p>
                 )}
 
                 {soundPacks.length > 0 && (

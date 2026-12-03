@@ -1,6 +1,7 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { decodeToken } from "../../utils/jwt";
+import { SquaresFour, MusicNotes, Package, Users } from "@phosphor-icons/react";
 
 function Sidebar() {
     const navigate = useNavigate();
@@ -16,19 +17,19 @@ function Sidebar() {
 
     return (
         <div className="sidebar">
-            <div className="logo">Rhyon</div>
+            <div className="logo display">Rhyon</div>
 
             <NavLink to="/dashboard" className="nav-item">
-                <i className="ti ti-layout-dashboard" /> Dashboard
+                <SquaresFour size={18} weight="duotone" /> Dashboard
             </NavLink>
             <NavLink to="/projects" className="nav-item">
-                <i className="ti ti-music" /> Projects
+                <MusicNotes size={18} weight="duotone" /> Projects
             </NavLink>
             <NavLink to="/soundpacks" className="nav-item">
-                <i className="ti ti-package" /> Sound Packs
+                <Package size={18} weight="duotone" /> Sound Packs
             </NavLink>
             <NavLink to="/sessions" className="nav-item">
-                <i className="ti ti-users" /> Sessions
+                <Users size={18} weight="duotone" /> Sessions
             </NavLink>
 
             <div className="user-section">

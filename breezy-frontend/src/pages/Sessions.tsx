@@ -3,6 +3,7 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { API_BASE_URL } from "../config/api";
 import PageHeader from "../components/layout/PageHeader";
+import { Archive, BoxArrowUp, SignIn, Plus } from "@phosphor-icons/react";
 
 type MyStatus = "Member" | "Left" | "RemovedByOwner";
 
@@ -150,13 +151,13 @@ function Sessions() {
                 actions={
                     <>
                         <button type="button" className="btn" onClick={() => setShowArchived(!showArchived)}>
-                            <i className="ti ti-archive" /> {showArchived ? "Hide archived" : "Show archived"}
+                            <Archive size={16} weight="bold" /> {showArchived ? "Hide archived" : "Show archived"}
                         </button>
                         <button type="button" className="btn" onClick={() => togglePanel("join")}>
-                            <i className="ti ti-login" /> Join session
+                            <SignIn size={16} weight="bold" /> Join session
                         </button>
                         <button type="button" className="btn btn-primary" onClick={() => togglePanel("create")}>
-                            <i className="ti ti-plus" /> New session
+                            <Plus size={16} weight="bold" /> New session
                         </button>
                     </>
                 }
@@ -184,7 +185,7 @@ function Sessions() {
                                     </select>
                                 </div>
                             </div>
-                            {createError && <p style={{ color: "var(--text-danger)", fontSize: 13 }}>{createError}</p>}
+                            {createError && <p style={{ color: "var(--danger)", fontSize: 13 }}>{createError}</p>}
                             <button type="submit" style={{ marginTop: 12 }}>Create session</button>
                         </form>
                     </div>
@@ -198,17 +199,17 @@ function Sessions() {
                                 <input id="joinCode" value={joinCode} onChange={(e) => setJoinCode(e.target.value)}
                                        placeholder="e.g. AB12CD" required />
                             </div>
-                            {joinError && <p style={{ color: "var(--text-danger)", fontSize: 13 }}>{joinError}</p>}
+                            {joinError && <p style={{ color: "var(--danger)", fontSize: 13 }}>{joinError}</p>}
                             <button type="submit">Join</button>
                         </form>
                     </div>
                 )}
 
-                {actionError && <p style={{ color: "var(--text-danger)", fontSize: 13, marginBottom: 10 }}>{actionError}</p>}
-                {loading && <p style={{ color: "var(--text-muted)" }}>Loading...</p>}
-                {error && <p style={{ color: "var(--text-danger)" }}>{error}</p>}
+                {actionError && <p style={{ color: "var(--danger)", fontSize: 13, marginBottom: 10 }}>{actionError}</p>}
+                {loading && <p style={{ color: "var(--muted)" }}>Loading...</p>}
+                {error && <p style={{ color: "var(--danger)" }}>{error}</p>}
                 {!loading && !error && sessions.length === 0 && (
-                    <p style={{ color: "var(--text-muted)" }}>No sessions yet. Create one or join with a code.</p>
+                    <p style={{ color: "var(--muted)" }}>No sessions yet. Create one or join with a code.</p>
                 )}
 
                 {!loading && sessions.length > 0 && (
@@ -244,9 +245,9 @@ function Sessions() {
                                                 : <span className="badge badge-amber">Participant</span>}
                                         </td>
                                         <td>
-                        <span className={s.isActive ? "badge badge-green" : "badge badge-red"}>
-                          {s.isActive ? "Open" : "Closed"}
-                        </span>
+                                            <span className={s.isActive ? "badge badge-green" : "badge badge-red"}>
+                                                {s.isActive ? "Open" : "Closed"}
+                                            </span>
                                         </td>
                                         <td><span className={status.badge}>{status.text}</span></td>
                                         <td>{new Date(s.createdAt).toLocaleDateString()}</td>
@@ -258,7 +259,7 @@ function Sessions() {
                                                 disabled={archiveBlocked}
                                                 title={archiveBlocked ? "Close the session before archiving it" : undefined}
                                             >
-                                                <i className={s.isArchived ? "ti ti-archive-off" : "ti ti-archive"} />
+                                                {s.isArchived ? <BoxArrowUp size={16} /> : <Archive size={16} />}
                                                 {s.isArchived ? "Restore" : "Archive"}
                                             </button>
                                         </td>

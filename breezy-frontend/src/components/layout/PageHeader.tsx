@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
 import { Link } from "react-router-dom";
+import { ArrowLeft } from "@phosphor-icons/react";
 
 interface PageHeaderProps {
     title: string;
@@ -16,12 +17,12 @@ function PageHeader({ title, backTo, backLabel, badge, actions }: PageHeaderProp
                 {backTo && (
                     <>
                         <Link to={backTo} className="back-link">
-                            <i className="ti ti-arrow-left" /> {backLabel}
+                            <ArrowLeft size={16} weight="bold" /> {backLabel}
                         </Link>
                         <span className="crumb-sep">/</span>
                     </>
                 )}
-                <div className="page-header-title">{title}</div>
+                <h1 className="page-header-title">{title}</h1>
                 {badge}
             </div>
             {actions && <div className="page-header-actions">{actions}</div>}

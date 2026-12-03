@@ -4,6 +4,7 @@ import { useAuth } from "../context/AuthContext";
 import { API_BASE_URL } from "../config/api";
 import PageHeader from "../components/layout/PageHeader";
 import { computeHash } from "../utils/files";
+import { Plus } from "@phosphor-icons/react";
 
 interface Project {
     id: string;
@@ -87,7 +88,7 @@ function Projects() {
                 title="Projects"
                 actions={
                     <button type="button" className="btn btn-primary" onClick={() => setShowForm(!showForm)}>
-                        <i className="ti ti-plus" /> New project
+                        <Plus size={16} weight="bold" /> New project
                     </button>
                 }
             />
@@ -114,7 +115,7 @@ function Projects() {
                                     required
                                 />
                             </div>
-                            {createError && <p style={{ color: "var(--text-danger)", fontSize: 13 }}>{createError}</p>}
+                            {createError && <p style={{ color: "var(--danger)", fontSize: 13 }}>{createError}</p>}
                             <button type="submit" disabled={creating}>
                                 {creating ? "Creating..." : "Create project"}
                             </button>
@@ -122,10 +123,10 @@ function Projects() {
                     </div>
                 )}
 
-                {loading && <p style={{ color: "var(--text-muted)" }}>Loading...</p>}
-                {error && <p style={{ color: "var(--text-danger)" }}>{error}</p>}
+                {loading && <p style={{ color: "var(--muted)" }}>Loading...</p>}
+                {error && <p style={{ color: "var(--danger)" }}>{error}</p>}
                 {!loading && !error && projects.length === 0 && (
-                    <p style={{ color: "var(--text-muted)" }}>No projects yet. Create your first one.</p>
+                    <p style={{ color: "var(--muted)" }}>No projects yet. Create your first one.</p>
                 )}
 
                 {projects.length > 0 && (

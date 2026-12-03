@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { API_BASE_URL } from "../config/api";
 import PageHeader from "../components/layout/PageHeader";
+import { Plus, UploadSimple, MusicNote, X, Trash } from "@phosphor-icons/react";
 import { getAudioDuration } from "../utils/files";
 
 interface SoundPackFile {
@@ -153,9 +154,9 @@ function SoundPackDetail() {
         if (response.ok) loadSoundPack();
     }
 
-    if (loading) return <div className="content"><p style={{ color: "var(--text-muted)" }}>Loading...</p></div>;
-    if (error) return <div className="content"><p style={{ color: "var(--text-danger)" }}>{error}</p></div>;
-    if (!soundPack) return <div className="content"><p style={{ color: "var(--text-muted)" }}>Sound pack not found.</p></div>;
+    if (loading) return <div className="content"><p style={{ color: "var(--muted)" }}>Loading...</p></div>;
+    if (error) return <div className="content"><p style={{ color: "var(--danger)" }}>{error}</p></div>;
+    if (!soundPack) return <div className="content"><p style={{ color: "var(--muted)" }}>Sound pack not found.</p></div>;
 
     const totalSize = soundPack.files.reduce((sum, f) => sum + f.fileSize, 0);
     const totalDuration = soundPack.files.reduce((sum, f) => sum + f.durationInSeconds, 0);
@@ -170,7 +171,7 @@ function SoundPackDetail() {
                 badge={<span className="badge badge-blue">{soundPack.packCategory}</span>}
                 actions={
                     <button type="button" className="btn btn-primary" onClick={() => setShowUpload(!showUpload)}>
-                        <i className="ti ti-plus" /> Add file
+                        <Plus size={16} weight="bold" /> Add file
                     </button>
                 }
             />
@@ -186,8 +187,8 @@ function SoundPackDetail() {
                                 onDragLeave={() => setDragging(false)}
                                 onDrop={handleDrop}
                             >
-                                <i className="ti ti-upload" style={{ fontSize: 24, color: "var(--text-muted)" }} />
-                                <div style={{ fontSize: 13, color: "var(--text-secondary)", marginTop: 8 }}>
+                                <UploadSimple size={24} weight="duotone" color="var(--muted)" />
+                                <div style={{ fontSize: 13, color: "var(--text-2)", marginTop: 8 }}>
                                     Drag an audio file here or click to choose
                                 </div>
                             </div>
@@ -195,12 +196,12 @@ function SoundPackDetail() {
                             <div className="card">
                                 <form onSubmit={handleUpload}>
                                     <div className="audio-file">
-                                        <div className="play-btn"><i className="ti ti-music" style={{ fontSize: 13 }} /></div>
+                                        <div className="play-btn"><MusicNote size={14} weight="fill" /></div>
                                         <div className="audio-info">
                                             <div className="audio-name">{file.name}</div>
                                             <div className="audio-meta">{formatDuration(durationSeconds)} · {formatSize(file.size)}</div>
                                         </div>
-                                        <button type="button" className="btn" onClick={resetUpload}><i className="ti ti-x" /></button>
+                                        <button type="button" className="btn" onClick={resetUpload}><X size={16} weight="bold" /></button>
                                     </div>
 
                                     <div className="grid-4">
@@ -226,7 +227,7 @@ function SoundPackDetail() {
                                         </div>
                                     </div>
 
-                                    {uploadError && <p style={{ color: "var(--text-danger)", fontSize: 13 }}>{uploadError}</p>}
+                                    {uploadError && <p style={{ color: "var(--danger)", fontSize: 13 }}>{uploadError}</p>}
                                     <button type="submit" disabled={uploading} style={{ marginTop: 12 }}>
                                         {uploading ? "Uploading..." : "Upload file"}
                                     </button>
@@ -253,11 +254,11 @@ function SoundPackDetail() {
 
                 <div className="section-title">Audio files</div>
                 {soundPack.files.length === 0 && (
-                    <p style={{ color: "var(--text-muted)", fontSize: 13 }}>No files yet. Add your first one.</p>
+                    <p style={{ color: "var(--muted)", fontSize: 13 }}>No files yet. Add your first one.</p>
                 )}
                 {soundPack.files.map((f) => (
                     <div key={f.id} className="audio-file">
-                        <div className="play-btn"><i className="ti ti-music" style={{ fontSize: 13 }} /></div>
+                        <div className="play-btn"><MusicNote size={14} weight="fill" /></div>
                         <div className="audio-info">
                             <div className="audio-name">{f.fileName}</div>
                             <div className="audio-meta">
@@ -277,7 +278,7 @@ function SoundPackDetail() {
                             disabled={!canDelete}
                             title={canDelete ? "Delete file" : "A pack must contain at least one file"}
                         >
-                            <i className="ti ti-trash" />
+                            <Trash size={16} />
                         </button>
                     </div>
                 ))}
