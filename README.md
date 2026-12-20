@@ -61,6 +61,86 @@ Producers save files like `track_final_v2_REAL_final.flp`, keep samples scattere
 
 Clean Architecture with four layers and CQRS through MediatR: commands change state, queries only read.
 
-```mermaid
-flowchart LR
-    Client["🖥️ Tauri desktop
+```
+breezy-frontend (Tauri + React)
+        │  REST + JWT
+        ▼
+Breezy.Api            controllers, middleware
+        │  MediatR: commands / queries
+        ▼
+Breezy.Application    handlers, DTOs, interfaces
+        │
+        ▼
+Breezy.Domain         entities, value objects, domain rules
+        ▲
+        │
+Breezy.Infrastructure EF Core + PostgreSQL, Azure Blob Storage
+```
+
+---
+
+## 🔍 Engineering highlights
+
+1. **IDOR vulnerability audit and fix.** Endpoints used to accept a user ID from the request. Controllers now read the user from the JWT `sub` claim through a shared base controller, and handlers check ownership of every resource.
+2. **Request DTOs separated from commands.** Fields the server controls, such as the owner ID, are no longer bound from the HTTP body, so clients can't set them.
+3. **EF Core change-tracking pitfalls.** Adding children to tracked aggregates produced UPDATEs instead of INSERTs and concurrency exceptions. Fixed with explicit `Add…Async` repository methods and correct `Include` usage.
+4. **Domain bugs.** Version numbering created duplicate v1 entries, and an inverted participant check rejected real participants. Both are fixed and covered by unit tests.
+5. **History-preserving design.** Leaving, removal and archiving are stored as state on the participant record instead of deleting it.
+
+---
+
+## 📂 Project structure
+
+```
+Breezy/
+├── Breezy.Api/              # controllers, middleware, Program.cs
+├── Breezy.Application/      # commands, queries, handlers, DTOs, interfaces
+├── Breezy.Domain/           # entities, value objects, domain rules
+├── Breezy.Infrastructure/   # EF Core, repositories, Azure Blob, migrations
+├── Breezy.Tests/            # unit and integration tests
+└── breezy-frontend/         # Tauri + React desktop app
+    ├── src/                 # pages/, components/, context/, utils/
+    └── src-tauri/           # native desktop shell
+```
+
+---
+
+## 🗺️ Roadmap
+
+**Core**
+- [ ] **Automatic versioning:** a file watcher detects saves in the DAW and offers a new version with a changelog.
+- [ ] **Background export queue** for ZIP exports, with parallel downloads.
+- [ ] **Notifications:** real-time updates with SignalR and native desktop notifications.
+- [ ] **Email submissions:** a unique email address per session for public sample calls.
+- [ ] **Storage management:** favorite submissions, move them into a pack, clean up closed sessions.
+- [ ] **Audio playback and waveforms** in the app.
+- [ ] **Refresh tokens** and secure token storage in the OS keychain.
+- [ ] **Cloud deployment** on Azure, with CI/CD through GitHub Actions.
+
+**Community and AI**
+- [ ] **Clubs:** producer communities with only the features producers actually use.
+- [ ] **Marketplace:** sell sample packs, or buy single sounds without buying the whole pack.
+- [ ] **Genre detection:** a local AI model that recognizes at least 10 music genres.
+- [ ] **Similar sounds assistant:** send a sample and get sounds with a similar vibe.
+
+---
+
+## ⚖️ License and copyright
+
+Copyright © 2026 Ștefan Galiț. All rights reserved.
+
+This repository is public **for portfolio and evaluation purposes only**. You may read the code and review the project.
+
+Without prior written permission, you may not:
+- copy or redistribute the code;
+- use the code, or anything derived from it, in other projects;
+- publish, sell or deploy the app or a modified version of it.
+
+For licensing, collaboration or any other use, contact the author.
+
+---
+
+## 👤 Author
+
+**Ștefan Galiț**, Junior .NET Developer
+[GitHub](https://github.com/gstefan-dev) · [LinkedIn](https://www.linkedin.com/in/stefan-galit/)
